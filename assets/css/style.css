@@ -11,8 +11,8 @@
   --card-solid: #fbfbfa;
   --card-hover: rgba(255, 255, 255, 0.92);
   --chip: rgba(15, 27, 45, 0.045);
-  --accent: #0f766e;
-  --accent-soft: rgba(15, 118, 110, 0.12);
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.1);
   --blue: #2563eb;
   --blue-soft: rgba(37, 99, 235, 0.1);
   --green: #16a34a;
@@ -23,8 +23,8 @@
   --bg-grid: rgba(37, 99, 235, 0.06);
   --bg-grid-major: rgba(37, 99, 235, 0.11);
   --bg-member: rgba(15, 27, 45, 0.10);
-  --bg-tension: 15, 118, 110;
-  --bg-compression: 71, 85, 105;
+  --bg-tension: 29, 78, 216;
+  --bg-compression: 100, 116, 139;
   --bg-node: rgba(15, 27, 45, 0.28);
   --bg-label: rgba(37, 99, 235, 0.35);
 
@@ -47,8 +47,8 @@
   --card-solid: #111a2b;
   --card-hover: rgba(22, 33, 54, 0.9);
   --chip: rgba(232, 237, 245, 0.06);
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.16);
   --blue: #60a5fa;
   --blue-soft: rgba(96, 165, 250, 0.12);
   --green: #22c55e;
@@ -57,7 +57,7 @@
   --bg-grid: rgba(96, 165, 250, 0.05);
   --bg-grid-major: rgba(96, 165, 250, 0.1);
   --bg-member: rgba(148, 178, 220, 0.10);
-  --bg-tension: 45, 212, 191;
+  --bg-tension: 96, 165, 250;
   --bg-compression: 148, 163, 184;
   --bg-node: rgba(190, 210, 240, 0.3);
   --bg-label: rgba(96, 165, 250, 0.4);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-31 · v0.3.1
+### Changed
+- Trying a blueprint-blue accent (`#1D4ED8`, dark mode `#3B82F6`) instead of teal. The background mesh now uses blue for tension and steel grey for compression. Teal is still in v0.3.0 if we go back.
+### Verified
+- Home and Projects checked in the browser, no console errors, and the smoke test passes.
+
 ## 2026-10-31 · v0.3.0
 ### Changed
 - The accent colour is now deep teal (`#0F766E`) instead of orange, for a more professional look. It covers the headline word, icons, buttons, chips, the badge and the favicon. Dark mode uses a brighter teal (`#14B8A6`).
