@@ -136,8 +136,9 @@
   const cardHead = (ic, title, desc) =>
     `<div class="card-head"><span class="card-icon">${icon(ic)}</span><h2 class="card-title">${title}</h2></div>${desc ? `<p class="card-desc">${desc}</p>` : ""}`;
   const arrow = `<span class="arrow">${icon("arrow")}</span>`;
-  const pageHead = (eyebrow, title, text) =>
-    `<header class="page-head"><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</header>`;
+  // Title strip at the top of the board on every page except Home
+  const boardHead = (ic, title, text) =>
+    `<header class="board-head"><span class="card-icon">${icon(ic)}</span><div><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div><a class="btn ghost" href="#/">${icon("home")}Dashboard</a></header>`;
   const svcIcons = ["frame", "ruler", "search", "beam", "found", "cpu"];
   const statusClass = (s) => (/live/i.test(s) ? "live" : /internal/i.test(s) ? "internal" : "");
 
@@ -147,32 +148,28 @@
     return m ? `${esc(m[1])}<span class="accent">${esc(m[2])}</span>` : esc(t);
   }
 
-  /* ---------- Pages ---------- */
+  /* ---------- Fixed header (hero + tools), shown on every page ---------- */
+  function renderHeader() {
+    const tools = S.tools.map((t) => `<span class="chip"><span class="dot"></span>${esc(t)}</span>`).join("");
+    $("#hero").innerHTML = `
+      <div><h1>${heroTitle(S.hero.title)}</h1><p>${esc(S.hero.subtitle)}</p></div>
+      <a class="btn" href="#/contact">${esc(S.hero.cta)} ${icon("send")}</a>`;
+    $("#tools").innerHTML = `
+      <div class="tools-label"><span class="eyebrow">Daily drivers</span><strong>Tools I work with</strong></div>
+      <div class="marquee"><div class="marquee-track">${tools}${tools}</div></div>`;
+  }
+
+  /* ---------- Board pages ---------- */
   const pages = {
     "": function home() {
-      const tools = S.tools.map((t) => `<span class="chip"><span class="dot"></span>${esc(t)}</span>`).join("");
       const slides = S.projects.map((p, i) =>
         `<div class="slide${i ? "" : " on"}"><div class="thumb">${projectVisual(p)}</div><div class="slide-cap"><b>${esc(p.title)}</b><span>${esc(p.code)}</span></div></div>`).join("");
-      const appChips = (list) => list.map((a) => `<span class="chip"><span class="${/live/i.test(a.status) ? "live" : "dev"}"></span>${esc(a.name)}</span>`).join("");
-      const apps = appChips(S.software);
+      const apps = S.software.map((a) => `<span class="chip"><span class="${/live/i.test(a.status) ? "live" : "dev"}"></span>${esc(a.name)}</span>`).join("");
       return `
-        <section class="hero">
-          <div>
-            <h1>${heroTitle(S.hero.title)}</h1>
-            <p>${esc(S.hero.subtitle)}</p>
-          </div>
-          <a class="btn" href="#/contact">${esc(S.hero.cta)} ${icon("send")}</a>
-        </section>
-
-        <section class="card tools">
-          <div class="tools-label"><span class="eyebrow">Daily drivers</span><strong>Tools I work with</strong></div>
-          <div class="marquee"><div class="marquee-track">${tools}${tools}</div></div>
-        </section>
-
-        <section class="bento">
+        <div class="bento">
           <a class="card span-6 projects-card" href="#/projects">${arrow}
             <div class="card-body">
-              ${cardHead("folder", "Projects", "Structures designed and analysed, from residential frames to long-span roofs.")}
+              ${cardHead("folder", "Projects", "Structures designed and analysed, from homes to long-span roofs.")}
               <div class="mini-list">${S.projects.slice(0, 3).map((p) => `<div><span>${esc(p.title)}</span><span>${esc(p.year)}</span></div>`).join("")}</div>
             </div>
             <div class="slideshow" id="slideshow"><div class="dots">${S.projects.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>${slides}</div>
@@ -184,20 +181,20 @@
           </a>
 
           <a class="card span-3" href="#/software">${arrow}
-            ${cardHead("code", "Software", "Engineering tools I build and run on real projects.")}
+            ${cardHead("code", "Software", "Tools I build and run on real projects.")}
             <div class="app-marquee">
-              <div class="marquee"><div class="marquee-track">${apps}${apps}${apps}${apps}</div></div>
+              <div class="marquee"><div class="marquee-track">${apps.repeat(4)}</div></div>
               <div class="marquee reverse"><div class="marquee-track">${S.tools.slice(0, 6).map((t) => `<span class="chip sm">${esc(t)}</span>`).join("").repeat(2)}</div></div>
             </div>
           </a>
 
           <a class="card span-4" href="#/credentials">${arrow}
             ${cardHead("award", "Credentials", `${esc(S.credentials.badge.title)}. ${esc(S.credentials.badge.issuer)}.`)}
-            <div class="badge-wrap"><div>${badgeArt()}<div class="badge-label"><span class="chip">${icon("check")}${esc(S.credentials.badge.title)}</span></div></div></div>
+            <div class="badge-wrap">${badgeArt()}<span class="chip badge-chip">${icon("check")}${esc(S.credentials.badge.title)}</span></div>
           </a>
 
           <a class="card span-4" href="#/services">${arrow}
-            ${cardHead("layers", "Services", "What I do for owners, architects and contractors.")}
+            ${cardHead("layers", "Services", "What I do for owners, architects and builders.")}
             <ul class="svc-list">${S.services.slice(0, 5).map((s, i) => `<li><span class="ic">${icon(svcIcons[i % svcIcons.length])}</span>${esc(s.title)}<span class="n">${pad(i + 1)}</span></li>`).join("")}</ul>
           </a>
 
@@ -205,70 +202,59 @@
             ${cardHead("quote", "Testimonials", "What the people I work with say.")}
             <div class="quote-stack">${S.testimonials.slice(0, 3).map((t) => `<div class="quote-mini"><b>${esc(t.name)}</b><p>${esc(t.role)}</p></div>`).join("")}</div>
           </a>
-
-          <div class="card span-8">
-            ${cardHead("ruler", "By the numbers", "")}
-            <div class="stats">${S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.value}">0</span><small>${esc(s.suffix)}</small></div><div class="lbl">${esc(s.label)}</div></div>`).join("")}</div>
-          </div>
-
-          <a class="card span-4 cta-card" href="#/contact">
-            <span class="eyebrow">Let's build</span>
-            <h3>Have a structure that needs designing?</h3>
-            <p class="card-desc">${esc(S.profile.location)}. Projects anywhere in the Philippines.</p>
-            <span class="btn">${esc(S.hero.cta)} ${icon("send")}</span>
-            <svg class="blueprint" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 90V30l40-20 40 20v60M10 30h80M10 60h80M50 10v80M10 90h80"/><path d="M10 30 50 60 90 30M10 60l40 30 40-30" stroke-width="1"/></svg>
-          </a>
-        </section>`;
+        </div>`;
     },
 
-    projects: () => pageHead("Portfolio", "Projects", "A selection of structures I've designed and analysed. Project codes only; client details stay private.") +
-      `<section class="grid-2">${S.projects.map((p) => `
+    projects: () => boardHead("folder", "Projects", "Structures I've designed and analysed. Project codes only; client details stay private.") +
+      `<div class="board-body grid-2">${S.projects.map((p) => `
         <article class="card project">
           <div class="thumb">${projectVisual(p)}</div>
           <div class="body">
-            <div class="meta"><span>${esc(p.code)}</span><span>${esc(p.type)}</span><span>${esc(p.location)}</span><span>${esc(p.year)}</span></div>
+            <div class="meta"><span>${esc(p.code)}</span><span>${esc(p.type)}</span><span>${esc(p.year)}</span></div>
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.summary)}</p>
             <div class="tags">${p.tags.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
           </div>
-        </article>`).join("")}</section>`,
+        </article>`).join("")}</div>`,
 
-    services: () => pageHead("What I do", "Services", "Structural engineering from concept to construction documents, plus the tools that make it faster.") +
-      `<section class="grid-3">${S.services.map((s, i) => `
+    services: () => boardHead("layers", "Services", "Structural engineering from concept to construction documents, plus the tools that make it faster.") +
+      `<div class="board-body grid-3">${S.services.map((s, i) => `
         <article class="card item"><span class="num">${pad(i + 1)}</span>
           <span class="card-icon">${icon(svcIcons[i % svcIcons.length])}</span>
           <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
-        </article>`).join("")}</section>`,
+        </article>`).join("")}</div>`,
 
-    software: () => pageHead("Builds", "Software", "Engineering apps and automation I build for my own practice.") +
-      `<section class="grid-3">${S.software.map((a) => `
+    software: () => boardHead("code", "Software", "Engineering apps and automation I build for my own practice.") +
+      `<div class="board-body grid-3">${S.software.map((a) => `
         <article class="card item">
           <span class="status ${statusClass(a.status)}">${esc(a.status)}</span>
           <h3>${esc(a.name)}</h3><p>${esc(a.summary)}</p>
           <div class="tags">${a.stack.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
           ${a.link ? `<div class="link-row"><a href="${esc(a.link)}" target="_blank" rel="noopener">Visit ${icon("arrow")}</a></div>` : ""}
-        </article>`).join("")}</section>`,
+        </article>`).join("")}</div>`,
 
-    credentials: () => pageHead("Qualified", "Credentials", "Licences, education and certifications.") +
-      `<section class="about-grid">
+    credentials: () => boardHead("award", "Credentials", "Licences, education and certifications.") +
+      `<div class="board-body split">
         <div class="card"><div class="timeline">${S.credentials.items.map((c) => `
-          <div class="tl"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join('<hr style="border:0;border-top:1px dashed var(--line);margin:0">')}</div></div>
-        <div class="card" style="display:grid;place-items:center;text-align:center"><div>${badgeArt()}<div class="badge-label"><span class="chip">${icon("check")}${esc(S.credentials.badge.title)}</span></div><p class="card-desc">${esc(S.credentials.badge.issuer)}</p></div></div>
-      </section>`,
+          <div class="tl"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join("")}</div></div>
+        <div class="card badge-card">${badgeArt()}<span class="chip badge-chip">${icon("check")}${esc(S.credentials.badge.title)}</span><p class="card-desc">${esc(S.credentials.badge.issuer)}</p></div>
+      </div>`,
 
-    testimonials: () => pageHead("Kind words", "Testimonials", "What the people I work with say about the work.") +
-      `<section class="grid-3">${S.testimonials.map((t) => `
-        <blockquote class="card quote" style="margin:0"><span class="mark">“</span>${esc(t.quote)}
+    testimonials: () => boardHead("quote", "Testimonials", "What the people I work with say about the work.") +
+      `<div class="board-body grid-3">${S.testimonials.map((t) => `
+        <blockquote class="card quote"><span class="mark">“</span><p>${esc(t.quote)}</p>
           <footer><span class="who">${esc(t.name.slice(0, 1))}</span><div><b>${esc(t.name)}</b><span>${esc(t.role)}</span></div></footer>
-        </blockquote>`).join("")}</section>`,
+        </blockquote>`).join("")}</div>`,
 
-    about: () => pageHead("About me", S.profile.name, S.profile.role + " · " + S.profile.location) +
-      `<section class="about-grid">
-        <div class="card"><p class="lead">${esc(S.about.intro)}</p>${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-        <div class="card">${cardHead("ruler", "Design codes", "The codes I design to every day.")}<div class="codes">${S.about.codes.map((c) => `<span class="chip"><span class="dot"></span>${esc(c)}</span>`).join("")}</div>
-          <div class="about-art" style="margin-top:18px">${aboutArt()}</div></div>
-      </section>
-      <section class="process">${S.about.process.map((p, i) => `<div class="card"><span class="n">${pad(i + 1)}</span><h3>${esc(p.step)}</h3><p>${esc(p.text)}</p></div>`).join("")}</section>`,
+    about: () => boardHead("user", "About", `${esc(S.profile.role)} · ${esc(S.profile.location)}`) +
+      `<div class="board-body about-layout">
+        <div class="card about-text"><p class="lead">${esc(S.about.intro)}</p>${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="card">${cardHead("ruler", "By the numbers", "")}
+          <div class="stats">${S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.value}">0</span><small>${esc(s.suffix)}</small></div><div class="lbl">${esc(s.label)}</div></div>`).join("")}</div>
+          <div class="codes">${S.about.codes.map((c) => `<span class="chip"><span class="dot"></span>${esc(c)}</span>`).join("")}</div>
+        </div>
+        <div class="process">${S.about.process.map((p, i) => `<div class="card"><span class="n">${pad(i + 1)}</span><h3>${esc(p.step)}</h3><p>${esc(p.text)}</p></div>`).join("")}</div>
+      </div>`,
 
     contact: () => {
       const rows = [
@@ -277,19 +263,19 @@
         ["pin", "Based in", S.profile.location, ""],
         ...Object.entries(S.profile.socials).filter(([, u]) => u && u !== "#").map(([k, u]) => [k, k[0].toUpperCase() + k.slice(1), u.replace(/^https?:\/\//, ""), u])
       ].filter(Boolean);
-      return pageHead("Say hello", "Contact", "Tell me about your project: what you're building, where, and when.") +
-        `<section class="about-grid">
-          <div class="card">${cardHead("mail", "Reach me", "")}
-            <div class="contact-list">${rows.map(([ic, label, val, href]) => `
-              <${href ? `a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}` : "div"} class="contact-row"><span class="ic">${icon(ic)}</span><div><small>${label}</small><b>${esc(val)}</b></div></${href ? "a" : "div"}>`).join("")}</div>
+      return boardHead("mail", "Contact", "Tell me about your project: what you're building, where, and when.") +
+        `<div class="board-body split">
+          <div class="card"><div class="contact-list">${rows.map(([ic, label, val, href]) => `
+            <${href ? `a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}` : "div"} class="contact-row"><span class="ic">${icon(ic)}</span><div><small>${label}</small><b>${esc(val)}</b></div></${href ? "a" : "div"}>`).join("")}</div>
           </div>
-          <div class="card cta-card" style="display:flex;flex-direction:column;min-height:280px">
+          <div class="card cta-card">
             <span class="eyebrow">Fastest reply</span>
             <h3>Send the drawings and a short brief.</h3>
             <p class="card-desc">Architectural plans, location and the soil report if you have one. I'll reply with scope and a timeline.</p>
             <a class="btn" href="mailto:${esc(S.profile.email)}?subject=Project%20inquiry">Email me ${icon("send")}</a>
+            <svg class="blueprint" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 90V30l40-20 40 20v60M10 30h80M10 60h80M50 10v80M10 90h80"/><path d="M10 30 50 60 90 30M10 60l40 30 40-30" stroke-width="1"/></svg>
           </div>
-        </section>`;
+        </div>`;
     }
   };
 
@@ -366,8 +352,9 @@
     view.classList.add("enter");
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === key));
     document.body.classList.remove("menu-open");
-    window.scrollTo(0, 0);
-    if (key === "") { startSlideshow(); countUp(); } else clearInterval(slideTimer);
+    view.scrollTop = 0;
+    if (key === "") startSlideshow(); else clearInterval(slideTimer);
+    if (key === "about") countUp();
   }
 
   /* ---------- Theme ---------- */
@@ -405,6 +392,7 @@
   $("#scrim").addEventListener("click", () => document.body.classList.remove("menu-open"));
 
   renderSidebar();
+  renderHeader();
   syncThemeUI();
   syncBgUI();
   window.addEventListener("hashchange", route);

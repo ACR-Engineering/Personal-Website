@@ -38,22 +38,23 @@
     </div>
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <div class="sidebar-foot">
+      <div class="bg-switch" role="group" aria-label="Background style">
+        <button data-bg="mesh" title="Live stress mesh">Mesh</button>
+        <button data-bg="contour" title="Parametric stress contours">Contour</button>
+        <button data-bg="grid" title="Blueprint grid">Grid</button>
+      </div>
       <p id="availability" class="availability"></p>
       <p class="copyright" id="copyright"></p>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
+  <!-- One fixed dashboard: the hero and tools stay put, only the board changes -->
   <main class="main" id="main" tabindex="-1">
-    <div id="view" class="view"></div>
+    <section class="hero" id="hero"></section>
+    <section class="card tools" id="tools"></section>
+    <section class="board" id="view" aria-live="polite"></section>
   </main>
-
-  <div class="bg-switch" role="group" aria-label="Background style">
-    <span class="bg-switch-label">Background</span>
-    <button data-bg="mesh" title="Live stress mesh">Mesh</button>
-    <button data-bg="contour" title="Parametric stress contours">Contour</button>
-    <button data-bg="grid" title="Blueprint grid">Grid</button>
-  </div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/background.js"></script>
