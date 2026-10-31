@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Renders the sidebar and every page from window.SITE (config.js).
+   Pages are hash routes (#/projects ...) so GitHub Pages needs no server setup.
+   ========================================================================== */
+(function () {
+  const S = window.SITE;
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+
+  /* ---------- Icons (24px stroke icons) ---------- */
+  const P = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    code: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/>',
+    award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+    quote: '<path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    phone: '<path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+    pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    arrow: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    check: '<path d="m5 12 5 5 9-10"/>',
+    beam: '<path d="M3 6h18M3 18h18M12 6v12"/>',
+    frame: '<path d="M4 21V5M20 21V5M4 5h16M4 12h16"/>',
+    ruler: '<path d="m3 17 14-14 4 4L7 21Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    found: '<path d="M3 15h18M6 15v5h12v-5M9 15V5h6v10"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    facebook: '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+    github: '<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-1-2.5c3 0 6-1.5 6-6a4.5 4.5 0 0 0-1.3-3.2 4 4 0 0 0-.1-3.3s-1.1-.3-3.6 1.3a12 12 0 0 0-6 0C6.5 2.7 5.4 3 5.4 3a4 4 0 0 0-.1 3.3A4.5 4.5 0 0 0 4 9.5c0 4.5 3 6 6 6a3 3 0 0 0-1 2.5V22"/>',
+    website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>'
+  };
+  const icon = (name, cls = "icon") =>
+    `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
+  const verifiedIcon = '<svg class="verified" viewBox="0 0 24 24" aria-label="Verified"><path fill="currentColor" d="m12 1.5 2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-2-3.2.2-1-3.1-2.6-1.9 1-3-1-3.1 2.6-1.9 1-3 3.2.1Z"/><path d="m8 12.2 2.7 2.6L16.2 9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- Blueprint thumbnails (drawn, so no images are needed) ---------- */
+  function thumb(kind) {
+    const st = 'stroke="currentColor" fill="none"';
+    const dim = (x1, x2, y, txt) =>
+      `<g class="dim" stroke-width="0.8"><path d="M${x1} ${y}H${x2}M${x1} ${y - 4}v8M${x2} ${y - 4}v8"/><text x="${(x1 + x2) / 2}" y="${y - 5}" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace">${txt}</text></g>`;
+    let body = "";
+    if (kind === "frame") {
+      const xs = [60, 140, 220, 300], ys = [180, 130, 80, 30];
+      body += `<path d="M30 180H330" stroke-width="2"/>`;
+      xs.forEach((x) => (body += `<path d="M${x} 180V30" stroke-width="2.4"/>`));
+      ys.slice(1).forEach((y) => (body += `<path d="M60 ${y}H300" stroke-width="2.4"/>`));
+      xs.forEach((x) => (body += `<path d="M${x - 8} 188h16l-8-8Z" fill="currentColor" stroke="none" opacity=".5"/>`));
+      body += `<path d="M60 80 140 130M140 80 60 130" stroke-width="1" stroke-dasharray="4 3" opacity=".6"/>`;
+      body += dim(60, 140, 200, "6.00 m") + dim(140, 220, 200, "6.00 m") + dim(220, 300, 200, "6.00 m");
+      body += `<path class="accent" d="M60 30 C 120 26, 240 26, 300 30" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    } else if (kind === "truss") {
+      body += `<path d="M30 150H330" stroke-width="2.4"/><path d="M30 150 180 50 330 150" stroke-width="2.4"/>`;
+      const top = (x) => 150 - Math.min(x - 30, 330 - x) * (100 / 150);
+      for (let i = 1; i < 6; i++) {
+        const x = 30 + i * 50;
+        body += `<path d="M${x} 150V${top(x)}" stroke-width="1.4"/>`;
+      }
+      for (let i = 0; i < 6; i++) {
+        const x1 = 30 + i * 50, x2 = x1 + 50;
+        body += x2 <= 180
+          ? `<path d="M${x1} 150L${x2} ${top(x2)}" stroke-width="1.4"/>`
+          : `<path d="M${x1} ${top(x1)}L${x2} 150" stroke-width="1.4"/>`;
+      }
+      body += `<path d="M22 162h16l-8-12Z M322 162h16l-8-12Z" fill="currentColor" stroke="none" opacity=".5"/>`;
+      for (let x = 30; x <= 330; x += 50) body += `<path class="accent" d="M${x} 20v18M${x - 3} 33l3 5 3-5" stroke-width="1.2"/>`;
+      body += dim(30, 330, 182, "18.00 m span");
+    } else if (kind === "foundation") {
+      body += `<rect x="40" y="110" width="280" height="40" stroke-width="2.4"/>`;
+      [80, 180, 280].forEach((x) => (body += `<rect x="${x - 12}" y="40" width="24" height="70" stroke-width="2"/>`));
+      for (let x = 50; x < 320; x += 12) body += `<path d="M${x} 143v-6" stroke-width="0.8" opacity=".6"/>`;
+      body += `<path d="M20 150H340" stroke-width="1"/>`;
+      for (let x = 24; x < 340; x += 14) body += `<path d="M${x} 158l8-8" stroke-width="0.8" opacity=".5"/>`;
+      body += `<path class="accent" d="M40 168 Q 180 186 320 168" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      body += dim(40, 320, 30, "14.0 m × 0.60 m mat");
+    } else if (kind === "wall") {
+      body += `<rect x="130" y="20" width="100" height="170" stroke-width="2.4"/>`;
+      for (let y = 30; y < 190; y += 16) body += `<path d="M138 ${y}H222" stroke-width="0.9" opacity=".6"/>`;
+      for (let x = 140; x < 225; x += 14) body += `<path d="M${x} 24V186" stroke-width="0.9" opacity=".6"/>`;
+      body += `<rect class="accent" x="130" y="20" width="20" height="170" stroke-width="1.4"/><rect class="accent" x="210" y="20" width="20" height="170" stroke-width="1.4"/>`;
+      body += dim(130, 230, 204, "Lw = 3.00 m");
+    } else {
+      // plan
+      const gx = [50, 130, 210, 290], gy = [40, 105, 170];
+      gx.forEach((x, i) => (body += `<path d="M${x} 22V188" stroke-width="0.8" stroke-dasharray="6 3 1 3"/><circle cx="${x}" cy="14" r="8" stroke-width="1"/><text x="${x}" y="17" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace">${String.fromCharCode(65 + i)}</text>`));
+      gy.forEach((y, i) => (body += `<path d="M38 ${y}H310" stroke-width="0.8" stroke-dasharray="6 3 1 3"/><circle cx="326" cy="${y}" r="8" stroke-width="1"/><text x="326" y="${y + 3}" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace">${i + 1}</text>`));
+      gx.forEach((x) => gy.forEach((y) => (body += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="currentColor" stroke="none" opacity=".55"/>`)));
+      body += `<path d="M50 40H290M50 105H290M50 170H290M50 40V170M130 40V170M210 40V170M290 40V170" stroke-width="2"/>`;
+      body += `<path class="accent" d="M130 40 210 105M210 40 130 105" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    }
+    return `<svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid meet" ${st} style="color:var(--blue)"><style>.accent{stroke:var(--accent)}</style>${body}</svg>`;
+  }
+  const projectVisual = (p) => (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : thumb(p.thumb));
+
+  /* ---------- Sidebar ---------- */
+  const NAV = [
+    ["", "Home", "home"],
+    ["projects", "Projects", "folder"],
+    ["services", "Services", "layers"],
+    ["software", "Software", "code"],
+    ["credentials", "Credentials", "award"],
+    ["testimonials", "Testimonials", "quote"],
+    ["about", "About", "user"],
+    ["contact", "Contact", "mail"]
+  ];
+  const initials = S.profile.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+  function renderSidebar() {
+    document.title = `${S.profile.name} · ${S.profile.role.split("·")[0].trim()}`;
+    $("#avatar").innerHTML = S.profile.photo
+      ? `<img src="${esc(S.profile.photo)}" alt="${esc(S.profile.name)}">`
+      : `<svg class="avatar-grid" viewBox="0 0 100 100" stroke="#fff" stroke-width=".6" fill="none"><path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100"/><path d="M0 100 100 0" stroke-dasharray="3 3"/></svg><span class="initials">${esc(initials)}</span>`;
+    $("#profileName").innerHTML = esc(S.profile.name) + (S.profile.verified ? verifiedIcon : "");
+    $("#profileHandle").textContent = S.profile.handle;
+    $("#topbarName").textContent = S.profile.name;
+    $("#socials").innerHTML =
+      Object.entries(S.profile.socials)
+        .filter(([, url]) => url)
+        .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${k}">${icon(k)}</a>`)
+        .join("") + `<button class="icon-btn theme-toggle" aria-label="Toggle dark mode">${icon("moon")}</button>`;
+    $("#nav").innerHTML = NAV.map(([r, label, ic]) => `<a href="#/${r}" data-route="${r}">${icon(ic)}<span>${label}</span></a>`).join("");
+    $("#availability").innerHTML = S.profile.available ? `<span class="pulse"></span>Open for projects` : "";
+    $("#copyright").textContent = `© ${new Date().getFullYear()} ${S.profile.name}`;
+    document.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
+  }
+
+  /* ---------- Shared bits ---------- */
+  const cardHead = (ic, title, desc) =>
+    `<div class="card-head"><span class="card-icon">${icon(ic)}</span><h2 class="card-title">${title}</h2></div>${desc ? `<p class="card-desc">${desc}</p>` : ""}`;
+  const arrow = `<span class="arrow">${icon("arrow")}</span>`;
+  const pageHead = (eyebrow, title, text) =>
+    `<header class="page-head"><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</header>`;
+  const svcIcons = ["frame", "ruler", "search", "beam", "found", "cpu"];
+  const statusClass = (s) => (/live/i.test(s) ? "live" : /internal/i.test(s) ? "internal" : "");
+
+  function heroTitle(t) {
+    // Colour the last sentence's final word with the accent
+    const m = t.match(/^(.*\s)(\S+)$/);
+    return m ? `${esc(m[1])}<span class="accent">${esc(m[2])}</span>` : esc(t);
+  }
+
+  /* ---------- Pages ---------- */
+  const pages = {
+    "": function home() {
+      const tools = S.tools.map((t) => `<span class="chip"><span class="dot"></span>${esc(t)}</span>`).join("");
+      const slides = S.projects.map((p, i) =>
+        `<div class="slide${i ? "" : " on"}"><div class="thumb">${projectVisual(p)}</div><div class="slide-cap"><b>${esc(p.title)}</b><span>${esc(p.code)}</span></div></div>`).join("");
+      const appChips = (list) => list.map((a) => `<span class="chip"><span class="${/live/i.test(a.status) ? "live" : "dev"}"></span>${esc(a.name)}</span>`).join("");
+      const apps = appChips(S.software);
+      return `
+        <section class="hero">
+          <div>
+            <h1>${heroTitle(S.hero.title)}</h1>
+            <p>${esc(S.hero.subtitle)}</p>
+          </div>
+          <a class="btn" href="#/contact">${esc(S.hero.cta)} ${icon("send")}</a>
+        </section>
+
+        <section class="card tools">
+          <div class="tools-label"><span class="eyebrow">Daily drivers</span><strong>Tools I work with</strong></div>
+          <div class="marquee"><div class="marquee-track">${tools}${tools}</div></div>
+        </section>
+
+        <section class="bento">
+          <a class="card span-6 projects-card" href="#/projects">${arrow}
+            <div class="card-body">
+              ${cardHead("folder", "Projects", "Structures designed and analysed, from residential frames to long-span roofs.")}
+              <div class="mini-list">${S.projects.slice(0, 3).map((p) => `<div><span>${esc(p.title)}</span><span>${esc(p.year)}</span></div>`).join("")}</div>
+            </div>
+            <div class="slideshow" id="slideshow"><div class="dots">${S.projects.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>${slides}</div>
+          </a>
+
+          <a class="card span-3" href="#/about">${arrow}
+            ${cardHead("user", "About", "Who I am and how I work.")}
+            <div class="about-art">${aboutArt()}</div>
+          </a>
+
+          <a class="card span-3" href="#/software">${arrow}
+            ${cardHead("code", "Software", "Engineering tools I build and run on real projects.")}
+            <div class="app-marquee">
+              <div class="marquee"><div class="marquee-track">${apps}${apps}${apps}${apps}</div></div>
+              <div class="marquee reverse"><div class="marquee-track">${S.tools.slice(0, 6).map((t) => `<span class="chip sm">${esc(t)}</span>`).join("").repeat(2)}</div></div>
+            </div>
+          </a>
+
+          <a class="card span-4" href="#/credentials">${arrow}
+            ${cardHead("award", "Credentials", `${esc(S.credentials.badge.title)}. ${esc(S.credentials.badge.issuer)}.`)}
+            <div class="badge-wrap"><div>${badgeArt()}<div class="badge-label"><span class="chip">${icon("check")}${esc(S.credentials.badge.title)}</span></div></div></div>
+          </a>
+
+          <a class="card span-4" href="#/services">${arrow}
+            ${cardHead("layers", "Services", "What I do for owners, architects and contractors.")}
+            <ul class="svc-list">${S.services.slice(0, 5).map((s, i) => `<li><span class="ic">${icon(svcIcons[i % svcIcons.length])}</span>${esc(s.title)}<span class="n">${pad(i + 1)}</span></li>`).join("")}</ul>
+          </a>
+
+          <a class="card span-4" href="#/testimonials">${arrow}
+            ${cardHead("quote", "Testimonials", "What the people I work with say.")}
+            <div class="quote-stack">${S.testimonials.slice(0, 3).map((t) => `<div class="quote-mini"><b>${esc(t.name)}</b><p>${esc(t.role)}</p></div>`).join("")}</div>
+          </a>
+
+          <div class="card span-8">
+            ${cardHead("ruler", "By the numbers", "")}
+            <div class="stats">${S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.value}">0</span><small>${esc(s.suffix)}</small></div><div class="lbl">${esc(s.label)}</div></div>`).join("")}</div>
+          </div>
+
+          <a class="card span-4 cta-card" href="#/contact">
+            <span class="eyebrow">Let's build</span>
+            <h3>Have a structure that needs designing?</h3>
+            <p class="card-desc">${esc(S.profile.location)}. Projects anywhere in the Philippines.</p>
+            <span class="btn">${esc(S.hero.cta)} ${icon("send")}</span>
+            <svg class="blueprint" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 90V30l40-20 40 20v60M10 30h80M10 60h80M50 10v80M10 90h80"/><path d="M10 30 50 60 90 30M10 60l40 30 40-30" stroke-width="1"/></svg>
+          </a>
+        </section>`;
+    },
+
+    projects: () => pageHead("Portfolio", "Projects", "A selection of structures I've designed and analysed. Project codes only; client details stay private.") +
+      `<section class="grid-2">${S.projects.map((p) => `
+        <article class="card project">
+          <div class="thumb">${projectVisual(p)}</div>
+          <div class="body">
+            <div class="meta"><span>${esc(p.code)}</span><span>${esc(p.type)}</span><span>${esc(p.location)}</span><span>${esc(p.year)}</span></div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.summary)}</p>
+            <div class="tags">${p.tags.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
+          </div>
+        </article>`).join("")}</section>`,
+
+    services: () => pageHead("What I do", "Services", "Structural engineering from concept to construction documents, plus the tools that make it faster.") +
+      `<section class="grid-3">${S.services.map((s, i) => `
+        <article class="card item"><span class="num">${pad(i + 1)}</span>
+          <span class="card-icon">${icon(svcIcons[i % svcIcons.length])}</span>
+          <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+        </article>`).join("")}</section>`,
+
+    software: () => pageHead("Builds", "Software", "Engineering apps and automation I build for my own practice.") +
+      `<section class="grid-3">${S.software.map((a) => `
+        <article class="card item">
+          <span class="status ${statusClass(a.status)}">${esc(a.status)}</span>
+          <h3>${esc(a.name)}</h3><p>${esc(a.summary)}</p>
+          <div class="tags">${a.stack.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
+          ${a.link ? `<div class="link-row"><a href="${esc(a.link)}" target="_blank" rel="noopener">Visit ${icon("arrow")}</a></div>` : ""}
+        </article>`).join("")}</section>`,
+
+    credentials: () => pageHead("Qualified", "Credentials", "Licences, education and certifications.") +
+      `<section class="about-grid">
+        <div class="card"><div class="timeline">${S.credentials.items.map((c) => `
+          <div class="tl"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join('<hr style="border:0;border-top:1px dashed var(--line);margin:0">')}</div></div>
+        <div class="card" style="display:grid;place-items:center;text-align:center"><div>${badgeArt()}<div class="badge-label"><span class="chip">${icon("check")}${esc(S.credentials.badge.title)}</span></div><p class="card-desc">${esc(S.credentials.badge.issuer)}</p></div></div>
+      </section>`,
+
+    testimonials: () => pageHead("Kind words", "Testimonials", "What the people I work with say about the work.") +
+      `<section class="grid-3">${S.testimonials.map((t) => `
+        <blockquote class="card quote" style="margin:0"><span class="mark">“</span>${esc(t.quote)}
+          <footer><span class="who">${esc(t.name.slice(0, 1))}</span><div><b>${esc(t.name)}</b><span>${esc(t.role)}</span></div></footer>
+        </blockquote>`).join("")}</section>`,
+
+    about: () => pageHead("About me", S.profile.name, S.profile.role + " · " + S.profile.location) +
+      `<section class="about-grid">
+        <div class="card"><p class="lead">${esc(S.about.intro)}</p>${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="card">${cardHead("ruler", "Design codes", "The codes I design to every day.")}<div class="codes">${S.about.codes.map((c) => `<span class="chip"><span class="dot"></span>${esc(c)}</span>`).join("")}</div>
+          <div class="about-art" style="margin-top:18px">${aboutArt()}</div></div>
+      </section>
+      <section class="process">${S.about.process.map((p, i) => `<div class="card"><span class="n">${pad(i + 1)}</span><h3>${esc(p.step)}</h3><p>${esc(p.text)}</p></div>`).join("")}</section>`,
+
+    contact: () => {
+      const rows = [
+        S.profile.email && ["mail", "Email", S.profile.email, `mailto:${S.profile.email}`],
+        S.profile.phone && ["phone", "Phone", S.profile.phone, `tel:${S.profile.phone.replace(/\s/g, "")}`],
+        ["pin", "Based in", S.profile.location, ""],
+        ...Object.entries(S.profile.socials).filter(([, u]) => u && u !== "#").map(([k, u]) => [k, k[0].toUpperCase() + k.slice(1), u.replace(/^https?:\/\//, ""), u])
+      ].filter(Boolean);
+      return pageHead("Say hello", "Contact", "Tell me about your project: what you're building, where, and when.") +
+        `<section class="about-grid">
+          <div class="card">${cardHead("mail", "Reach me", "")}
+            <div class="contact-list">${rows.map(([ic, label, val, href]) => `
+              <${href ? `a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}` : "div"} class="contact-row"><span class="ic">${icon(ic)}</span><div><small>${label}</small><b>${esc(val)}</b></div></${href ? "a" : "div"}>`).join("")}</div>
+          </div>
+          <div class="card cta-card" style="display:flex;flex-direction:column;min-height:280px">
+            <span class="eyebrow">Fastest reply</span>
+            <h3>Send the drawings and a short brief.</h3>
+            <p class="card-desc">Architectural plans, location and the soil report if you have one. I'll reply with scope and a timeline.</p>
+            <a class="btn" href="mailto:${esc(S.profile.email)}?subject=Project%20inquiry">Email me ${icon("send")}</a>
+          </div>
+        </section>`;
+    }
+  };
+
+  /* ---------- Illustrations ---------- */
+  function aboutArt() {
+    // Isometric building under construction with a crane
+    return `<svg viewBox="0 0 220 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="110" cy="152" rx="90" ry="10" fill="var(--chip)"/>
+      <g stroke="var(--ink)" stroke-width="1.6">
+        <path d="M60 140 110 160 160 140 110 120Z" fill="var(--card-solid)"/>
+        <path d="M60 140V70l50-20 50 20v70" fill="var(--card-solid)"/>
+        <path d="M110 160V90M60 70l50 20 50-20"/>
+        <path d="M60 105l50 20 50-20M60 87l50 20 50-20M60 122l50 20 50-20" stroke-width="1"/>
+      </g>
+      <g fill="var(--blue)" opacity=".35"><path d="M70 92l12 5v10l-12-5Z M90 100l12 5v10l-12-5Z M118 105l12-5v10l-12 5Z M138 97l12-5v10l-12 5Z"/></g>
+      <g stroke="var(--accent)" stroke-width="1.8">
+        <path d="M175 150V22M168 150h14M175 22h-110M175 22l-20 14M175 36h6M162 22l13-12 13 12"/>
+        <path d="M95 22v26" stroke-dasharray="3 3"/><rect x="88" y="48" width="14" height="8" fill="var(--accent)"/>
+        <path d="M175 30l-8 8M175 46l-8 8M175 62l-8 8M175 78l-8 8M175 94l-8 8M175 110l-8 8M175 126l-8 8" stroke-width="1"/>
+      </g>
+      <circle cx="40" cy="40" r="10" fill="var(--accent-soft)"/>
+    </svg>`;
+  }
+  function badgeArt() {
+    const ticks = Array.from({ length: 36 }, (_, i) => {
+      const a = (i * 10 * Math.PI) / 180, r1 = 58, r2 = i % 3 ? 61 : 64;
+      return `M${(66 + r1 * Math.cos(a)).toFixed(1)} ${(66 + r1 * Math.sin(a)).toFixed(1)}L${(66 + r2 * Math.cos(a)).toFixed(1)} ${(66 + r2 * Math.sin(a)).toFixed(1)}`;
+    }).join("");
+    return `<div class="badge"><svg viewBox="0 0 132 132">
+      <g class="ring"><path d="${ticks}" stroke="var(--muted)" stroke-width="1.2"/></g>
+      <circle cx="66" cy="66" r="50" fill="var(--card-solid)" stroke="var(--line)" stroke-width="6"/>
+      <circle cx="66" cy="66" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4"/>
+      <g transform="translate(46 44)" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 34h40M4 34V14L20 4l16 10v20M4 14h32M14 34V22h12v12"/>
+      </g>
+      <path d="M50 92l-6 18 10-4 6 8 6-18M82 92l6 18-10-4-6 8-6-18" fill="var(--accent)" opacity=".85"/>
+    </svg></div>`;
+  }
+
+  /* ---------- Home interactions ---------- */
+  let slideTimer = null;
+  function startSlideshow() {
+    clearInterval(slideTimer);
+    const box = $("#slideshow");
+    if (!box) return;
+    const slides = box.querySelectorAll(".slide"), dots = box.querySelectorAll(".dots i");
+    let i = 0;
+    slideTimer = setInterval(() => {
+      slides[i].classList.remove("on"); dots[i].classList.remove("on");
+      i = (i + 1) % slides.length;
+      slides[i].classList.add("on"); dots[i].classList.add("on");
+    }, 3200);
+  }
+  function countUp() {
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- Router ---------- */
+  function route() {
+    const r = location.hash.replace(/^#\/?/, "");
+    const key = r in pages ? r : "";
+    const view = $("#view");
+    view.classList.remove("enter");
+    view.innerHTML = pages[key]();
+    void view.offsetWidth;
+    view.classList.add("enter");
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === key));
+    document.body.classList.remove("menu-open");
+    window.scrollTo(0, 0);
+    if (key === "") { startSlideshow(); countUp(); } else clearInterval(slideTimer);
+  }
+
+  /* ---------- Theme ---------- */
+  function currentTheme() {
+    const set = document.documentElement.getAttribute("data-theme");
+    if (set) return set;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function syncThemeUI() {
+    const dark = currentTheme() === "dark";
+    document.querySelectorAll(".theme-toggle").forEach((b) => (b.innerHTML = icon(dark ? "sun" : "moon")));
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+    document.dispatchEvent(new Event("themechange"));
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".theme-toggle")) {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (err) {}
+      syncThemeUI();
+    }
+    const bg = e.target.closest("[data-bg]");
+    if (bg && window.Background) {
+      window.Background.setMode(bg.dataset.bg);
+      syncBgUI();
+    }
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeUI);
+
+  function syncBgUI() {
+    const m = window.Background ? window.Background.mode : "mesh";
+    document.querySelectorAll("[data-bg]").forEach((b) => b.classList.toggle("on", b.dataset.bg === m));
+  }
+
+  /* ---------- Mobile menu ---------- */
+  $("#menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
+  $("#scrim").addEventListener("click", () => document.body.classList.remove("menu-open"));
+
+  renderSidebar();
+  syncThemeUI();
+  syncBgUI();
+  window.addEventListener("hashchange", route);
+  route();
+})();
