@@ -119,6 +119,21 @@
 
   const BINS = 7;
   const binPaths = Array.from({ length: BINS * 2 + 1 }, () => []);
+
+  // Stress "heat" under the point load, like an FEA result plot:
+  // original colour -> yellow -> orange -> red at the load point
+  const HEAT_BINS = 12;
+  const HEAT_SIGMA2 = 2 * 125 * 125;
+  const heatPaths = Array.from({ length: HEAT_BINS }, () => []);
+  const HEAT_STOPS = [[234, 179, 8], [249, 115, 22], [220, 38, 38]];   // yellow, orange, red
+  function heatStyle(h) {
+    // h in (0, 1]: below 1/3 the yellow fades in over the original colour
+    if (h <= 1 / 3) return `rgba(${HEAT_STOPS[0].join(",")}, ${(h * 3 * 0.85).toFixed(3)})`;
+    const s = (h - 1 / 3) * 1.5 * (HEAT_STOPS.length - 1);
+    const i = Math.min(HEAT_STOPS.length - 2, Math.floor(s)), f = s - i;
+    const c = HEAT_STOPS[i].map((v, k) => Math.round(v + (HEAT_STOPS[i + 1][k] - v) * f));
+    return `rgba(${c.join(",")}, 0.9)`;
+  }
   function drawMesh(t) {
     const amp = Math.min(W, H) * 0.018 + 6;
     const px = pointer.x, py = pointer.y, load = pointer.load;
@@ -142,8 +157,17 @@
     }
 
     for (const p of binPaths) p.length = 0;
+    for (const p of heatPaths) p.length = 0;
     for (const m of members) {
       const A = nodes[m.a], B = nodes[m.b];
+      if (load > 0.02) {
+        const mx = (A.x + B.x) / 2 - px, my = (A.y + B.y) / 2 - py;
+        const h = load * Math.exp(-(mx * mx + my * my) / HEAT_SIGMA2);
+        if (h > 0.04) {
+          heatPaths[Math.min(HEAT_BINS - 1, Math.floor(h * HEAT_BINS))].push(A.x, A.y, B.x, B.y);
+          continue;
+        }
+      }
       const strain = (Math.hypot(B.x - A.x, B.y - A.y) - m.L0) / m.L0;
       let k = Math.round(Math.max(-1, Math.min(1, strain / 0.12)) * BINS);
       binPaths[k + BINS].push(A.x, A.y, B.x, B.y);
@@ -165,6 +189,18 @@
       ctx.stroke();
     }
 
+    // Stressed members, coolest first so the red core sits on top
+    for (let b = 0; b < HEAT_BINS; b++) {
+      const seg = heatPaths[b];
+      if (!seg.length) continue;
+      const h = (b + 0.5) / HEAT_BINS;
+      ctx.strokeStyle = heatStyle(h);
+      ctx.lineWidth = 1.2 + h * 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < seg.length; i += 4) { ctx.moveTo(seg[i], seg[i + 1]); ctx.lineTo(seg[i + 2], seg[i + 3]); }
+      ctx.stroke();
+    }
+
     // Joints
     ctx.fillStyle = colors.node;
     ctx.beginPath();
@@ -173,9 +209,9 @@
 
     // Load arrow at the pointer
     if (load > 0.05) {
-      ctx.globalAlpha = load * 0.8;
-      ctx.strokeStyle = `rgb(${colors.compression})`;
-      ctx.fillStyle = `rgb(${colors.compression})`;
+      ctx.globalAlpha = load * 0.9;
+      ctx.strokeStyle = "rgb(220, 38, 38)";
+      ctx.fillStyle = "rgb(220, 38, 38)";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(px, py - 44); ctx.lineTo(px, py - 8);

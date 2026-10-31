@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-31 · v0.4.0
+### Added
+- Stress heat under the pointer load (Mesh background), like an FEA result plot: members at the load point turn red, then orange and yellow further out, fading back to their normal colour. Members near the load get thicker, and the load arrow "P" is now red.
+### Verified
+- Simulated a pointer on the mesh and checked that the red → orange → yellow gradient fades out correctly. No console errors, and the smoke test passes.
+
 ## 2026-10-31 · v0.3.1
 ### Changed
 - Trying a blueprint-blue accent (`#1D4ED8`, dark mode `#3B82F6`) instead of teal. The background mesh now uses blue for tension and steel grey for compression. Teal is still in v0.3.0 if we go back.
