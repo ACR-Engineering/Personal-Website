@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-31 · v0.1.1
+### Changed
+- The site is now white by default: pure white background, and it no longer switches to dark when the visitor's system is in dark mode. Dark mode is only used when the visitor clicks the moon toggle.
+### Verified
+- Loads white with the system set to dark; no console errors; smoke test passes.
+
 ## 2026-10-31 · v0.1.0
 ### Added
 - First layout: sidebar profile and navigation, hero, scrolling "Tools I work with" strip and a bento dashboard (Projects slideshow, About, Software, Credentials badge, Services, Testimonials, By the numbers, contact call-to-action).

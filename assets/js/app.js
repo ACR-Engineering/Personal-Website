@@ -372,9 +372,8 @@
 
   /* ---------- Theme ---------- */
   function currentTheme() {
-    const set = document.documentElement.getAttribute("data-theme");
-    if (set) return set;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    // White by default; dark only when the visitor picks it
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
   function syncThemeUI() {
     const dark = currentTheme() === "dark";
@@ -395,7 +394,6 @@
       syncBgUI();
     }
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeUI);
 
   function syncBgUI() {
     const m = window.Background ? window.Background.mode : "mesh";
