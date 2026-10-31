@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-31 · v0.2.1
+### Fixed
+- Lag: the frosted-glass blur on the cards, panel and sidebar sat over the moving background, so it had to be redrawn every frame. The blur is removed and the cards are made slightly more solid, which looks the same on the white theme. Only the phone top bar keeps a blur.
+- The background animation is capped at 30 frames per second (it was up to 60), and the canvas resolution is capped at 1.5× on high-DPI screens.
+### Verified
+- The background draws at about 24–30 frames per second, the dashboard looks unchanged, there are no console errors, and the smoke test passes.
+
 ## 2026-10-31 · v0.2.0
 ### Changed
 - One fixed dashboard screen on desktop, with no vertical scrollbar. The headline and "Tools I work with" strip stay in place, and only the central dashboard panel changes when a menu item (Home to Contact) is clicked.

@@ -35,7 +35,7 @@
   }
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * DPR);
@@ -242,9 +242,16 @@
               [3, 2], [0, 2], [0, 1, 2, 3], [1, 2], [3, 1], [0, 1], [3, 0], []];
 
   /* ---------- Loop ---------- */
-  let last = performance.now(), t = 0;
+  // 30 fps is smooth for slow motion like this and halves the drawing work
+  const FRAME_MS = 1000 / 30;
+  let last = performance.now(), t = 0, force = true;
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    if (!force && now - last < FRAME_MS - 2) {
+      if (running) requestAnimationFrame(frame);
+      return;
+    }
+    force = false;
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (!reduceMotion.matches) t += dt;
     pointer.load += (pointer.target - pointer.load) * Math.min(1, dt * 4);
@@ -258,6 +265,7 @@
   }
   function start() {
     last = performance.now();
+    force = true;
     requestAnimationFrame(frame);
   }
 
