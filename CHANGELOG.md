@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-31 · v0.3.0
+### Changed
+- The accent colour is now deep teal (`#0F766E`) instead of orange, for a more professional look. It covers the headline word, icons, buttons, chips, the badge and the favicon. Dark mode uses a brighter teal (`#14B8A6`).
+- The background mesh and contours are recoloured to match: teal for tension and slate grey for compression (previously blue and orange). The blueprint grid stays blue.
+### Verified
+- Light and dark mode checked in the browser, and the smoke test passes.
+
 ## 2026-10-31 · v0.2.1
 ### Fixed
 - Lag: the frosted-glass blur on the cards, panel and sidebar sat over the moving background, so it had to be redrawn every frame. The blur is removed and the cards are made slightly more solid, which looks the same on the white theme. Only the phone top bar keeps a blur.
