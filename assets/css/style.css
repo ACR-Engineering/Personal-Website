@@ -132,8 +132,9 @@ svg { display: block; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar .initials { position: relative; z-index: 1; }
 .avatar svg.avatar-grid { position: absolute; inset: 0; opacity: 0.35; }
-.profile-name { font-size: 19px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
-.profile-name .verified { color: var(--blue); width: 18px; height: 18px; }
+/* Long names with titles wrap neatly; the badge stays on the last line */
+.profile-name { font-size: 17px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.profile-name .verified { color: var(--blue); width: 16px; height: 16px; display: inline-block; vertical-align: -2px; margin-left: 5px; }
 .profile-handle { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .socials { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
 .socials a, .icon-btn {

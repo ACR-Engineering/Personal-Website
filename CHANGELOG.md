@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-01 · v0.4.1
+### Changed
+- The name is now "Engr. Arvin Kyle C. Roullo, RMP" in the sidebar, the page title and the link-preview title.
+### Fixed
+- The avatar initials skip titles and post-nominals, so they read "AR" instead of "EA".
+- Long names now wrap onto two balanced lines, with the verified badge on the last line.
+### Verified
+- Checked in the browser: the title, the "AR" initials and the sidebar layout. No console errors, and the smoke test passes.
+
 ## 2026-10-31 · v0.4.0
 ### Added
 - Stress heat under the pointer load (Mesh background), like an FEA result plot: members at the load point turn red, then orange and yellow further out, fading back to their normal colour. Members near the load get thicker, and the load arrow "P" is now red.

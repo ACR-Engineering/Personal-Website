@@ -111,7 +111,9 @@
     ["about", "About", "user"],
     ["contact", "Contact", "mail"]
   ];
-  const initials = S.profile.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  // Initials skip titles and post-nominals: "Engr. Arvin Kyle C. Roullo, RMP" -> "AR"
+  const nameWords = S.profile.name.split(",")[0].replace(/^(Engr|Eng|Dr|Arch|Atty|Mr|Ms|Mrs)\.?\s+/i, "").split(/\s+/).filter(Boolean);
+  const initials = (nameWords[0][0] + (nameWords.length > 1 ? nameWords[nameWords.length - 1][0] : "")).toUpperCase();
 
   function renderSidebar() {
     document.title = `${S.profile.name} · ${S.profile.role.split("·")[0].trim()}`;

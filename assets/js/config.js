@@ -4,10 +4,10 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.4.0",
+  version: "0.4.1",
 
   profile: {
-    name: "Arvin Kyle Chua",
+    name: "Engr. Arvin Kyle C. Roullo, RMP",
     handle: "@kylechua",
     verified: true,
     role: "Structural Engineer · Founder",
