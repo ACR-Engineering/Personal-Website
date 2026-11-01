@@ -438,6 +438,19 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 .tl.active { box-shadow: inset 3px 0 0 var(--accent); }
 .tl.active + .tl { border-top-color: transparent; }
 
+/* Projects: list left, photo + details right */
+.proj-split { grid-template-columns: 1fr 1.15fr; }
+.proj-split .tl { grid-template-columns: 34px 1fr auto; gap: 14px; }
+.project-detail { padding: 0; display: flex; flex-direction: column; }
+.project-detail .thumb { flex: 1; min-height: 120px; height: auto; border-bottom: 1px solid var(--line); }
+.project-detail .body { padding: clamp(12px, 1.8vh, 18px); display: flex; flex-direction: column; gap: 6px; }
+.project-detail .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.project-detail .meta span:first-child { color: var(--accent); }
+.project-detail h3 { font-size: clamp(17px, 2.6vh, 21px); font-weight: 800; line-height: 1.2; }
+.project-detail p { color: var(--muted); font-size: 13.5px; }
+.project-detail .tags { margin-top: 4px; }
+.project-detail.swap > * { animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
 /* Credentials detail: badge at the top, details below; swaps with the hovered row */
 .badge-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(6px, 1.2vh, 10px); text-align: center; }
 .badge-card .badge { width: clamp(80px, 15vh, 140px); }
@@ -575,7 +588,8 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
   .span-3, .span-4 { grid-column: span 6; }
   .span-6 { grid-column: span 12; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .split, .about-layout { grid-template-columns: 1fr; }
+  .split, .about-layout, .proj-split { grid-template-columns: 1fr; }
+  .project-detail .thumb { min-height: 220px; }
   .process { grid-template-columns: repeat(2, 1fr); }
   .badge-card { min-height: 260px; }
 }

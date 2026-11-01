@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.6.1",
+  version: "0.7.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -45,31 +45,39 @@ window.SITE = {
     { value: 4,  suffix: "",  label: "Design codes in daily use" }
   ],
 
-  /* thumb: "frame" | "truss" | "plan" | "foundation" | "wall", or set image: "assets/img/xxx.jpg" */
+  /* From the ACR Engineering website (acrengineeringph.com/#projects). No client names.
+     image: a photo in assets/img/projects/, or leave it out and set thumb:
+     "frame" | "truss" | "plan" | "foundation" | "wall" for a blueprint drawing. */
   projects: [
     {
-      code: "P-2026-001", title: "3-Storey RC Moment Frame", type: "Residential",
-      year: "2026", location: "Iloilo", thumb: "frame",
-      summary: "[Short description] Seismic analysis in ETABS, SMRF beam and column design to NSCP 2015.",
-      tags: ["ETABS", "NSCP 2015", "SMRF"]
+      code: "01", title: "5-Storey Building with Roof Deck", type: "Government Building",
+      year: "Ongoing", location: "Sta. Barbara, Iloilo", image: "assets/img/projects/proj-01.webp", thumb: "frame",
+      summary: "Started in 2022, with a total floor area of about 4,000+ sq.m. A reinforced concrete special moment-resisting frame on a mat foundation.",
+      tags: ["RC Frame", "SMRF", "Mat Foundation"]
     },
     {
-      code: "P-2026-002", title: "Long-Span Steel Roof Truss", type: "Commercial",
-      year: "2026", location: "Iloilo", thumb: "truss",
-      summary: "[Short description] Truss design and connection detailing to AISC 360.",
-      tags: ["SAP2000", "AISC 360"]
+      code: "02", title: "2-Storey High-End Residence", type: "Residential",
+      year: "Ongoing", location: "Oton, Iloilo", image: "assets/img/projects/proj-02.webp", thumb: "frame",
+      summary: "A high-end residence with a refined modern facade and about 300+ sq.m. of floor area. Commenced in 2025.",
+      tags: ["RC Frame", "SMRF", "Isolated Footing"]
     },
     {
-      code: "P-2025-003", title: "Mat Foundation Design", type: "Commercial",
-      year: "2025", location: "Panay", thumb: "foundation",
-      summary: "[Short description] Mat foundation on soft soil, punching shear and settlement checks.",
-      tags: ["SAFE", "ACI 318"]
+      code: "03", title: "2-Storey Residential Building", type: "Residential",
+      year: "Ongoing", location: "Oton, Iloilo", image: "assets/img/projects/proj-03.webp", thumb: "frame",
+      summary: "Full structural analysis and detailed structural plans for a contemporary residence, code-compliant from foundation to roof. Commenced Q1 2026.",
+      tags: ["RC Frame", "SMRF", "Isolated Footing"]
     },
     {
-      code: "P-2025-004", title: "Structural Assessment & Retrofit", type: "Institutional",
-      year: "2025", location: "Western Visayas", thumb: "plan",
-      summary: "[Short description] Condition survey, as-built model and retrofit scheme.",
-      tags: ["Assessment", "Retrofit"]
+      code: "04", title: "Dialysis Center", type: "Institutional / Healthcare",
+      year: "Ongoing", location: "Ajuy, Iloilo", image: "assets/img/projects/proj-04.webp", thumb: "plan",
+      summary: "A single-storey dialysis facility: architectural layout, structural engineering and plumbing plans. Commenced Q2 2026.",
+      tags: ["RC Frame", "SMRF", "Plumbing Design"]
+    },
+    {
+      code: "05", title: "Multi-Purpose Gym", type: "Educational Institution",
+      year: "Ongoing", location: "Roxas City, Capiz", image: "assets/img/projects/proj-05.webp", thumb: "truss",
+      summary: "A community-driven 6.7 m × 16 m covered court for a public school. Steel truss roof design for a durable, long-span covered space.",
+      tags: ["Steel Truss", "Long-Span Roof", "Covered Court"]
     }
   ],
 
@@ -145,12 +153,13 @@ window.SITE = {
   },
 
   services: [
-    { title: "Structural Design",              text: "Reinforced concrete and steel buildings designed to NSCP 2015, ACI 318 and AISC 360." },
-    { title: "Analysis & Modelling",           text: "ETABS and SAP2000 models with seismic and wind loads to ASCE 7 / NSCP." },
-    { title: "Plan Checking & Peer Review",    text: "Independent review of drawings, calculations and models." },
-    { title: "Assessment & Retrofit",          text: "Condition surveys, capacity checks and practical retrofit schemes." },
-    { title: "Foundation Design",              text: "Isolated, combined and mat foundations from the soil report up." },
-    { title: "Engineering Automation",         text: "Custom tools that turn hours of spreadsheet work into a button." }
+    /* From the ACR Engineering website (acrengineeringph.com/#services) */
+    { title: "Structural Analysis & Design",       text: "Comprehensive structural modelling and code-compliant design for steel, concrete and composite systems." },
+    { title: "Building Inspection & Assessment",   text: "Condition assessment, damage evaluation and capacity analysis of existing buildings after earthquakes, or before renovation, retrofit or expansion." },
+    { title: "Construction Management",            text: "On-site supervision, management and quality assurance through every phase of construction." },
+    { title: "Structural BIM Modeling",            text: "Detailed structural and multidisciplinary BIM models for visualisation, coordination, clash detection and constructability review." },
+    { title: "Evacuation Simulation",              text: "Performance-based, agent-based evacuation studies: occupant movement, egress efficiency, crowd behaviour and emergency scenarios." },
+    { title: "Other Services",                     text: "Multidisciplinary engineering beyond core structural design: planning, analysis, documentation and construction support." }
   ],
 
   testimonials: [

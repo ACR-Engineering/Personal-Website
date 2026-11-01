@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-01 · v0.7.0
+### Changed
+- **Projects** now shows the 5 real ACR Engineering projects from acrengineeringph.com:
+  - 5-Storey Building with Roof Deck (Sta. Barbara)
+  - 2-Storey High-End Residence and 2-Storey Residential Building (Oton)
+  - Dialysis Center (Ajuy)
+  - Multi-Purpose Gym (Roxas City)
+- The photos came from the ACR site as 5 WebP files in `assets/img/projects/`, about 1 MB.
+- The architect's and school's names were left out of the descriptions.
+- The Projects page now works like Credentials: a list on the left, and hovering a project shows its photo, type, location, status, description and tags on the right. The Home slideshow caption shows the location.
+- **Services** now lists the 6 ACR Engineering services:
+  - Structural Analysis & Design
+  - Building Inspection & Assessment
+  - Construction Management
+  - Structural BIM Modeling
+  - Evacuation Simulation
+  - Other Services
+- Services have matching icons, and the page uses the ACR "Serving people through structures" line.
+### Verified
+- 1440 × 900: Projects hover swaps the detail correctly, and Services and Home fit without overflow. No console errors, and the smoke test passes.
+
 ## 2026-11-01 · v0.6.1
 ### Changed
 - Privacy: the PRC licence numbers, signatures and QR codes on all 24 certificate images are blurred. Each area is pixelated and then softened, so it can't be sharpened back.

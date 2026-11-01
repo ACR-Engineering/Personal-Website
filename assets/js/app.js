@@ -142,7 +142,7 @@
   // Title strip at the top of the board on every page except Home
   const boardHead = (ic, title, text) =>
     `<header class="board-head"><span class="card-icon">${icon(ic)}</span><div><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div><a class="btn ghost" href="#/">${icon("home")}Dashboard</a></header>`;
-  const svcIcons = ["frame", "ruler", "search", "beam", "found", "cpu"];
+  const svcIcons = ["frame", "search", "ruler", "layers", "user", "globe"];
   const statusClass = (s) => (/live/i.test(s) ? "live" : /internal/i.test(s) ? "internal" : "");
 
   function heroTitle(t) {
@@ -166,7 +166,7 @@
   const pages = {
     "": function home() {
       const slides = S.projects.map((p, i) =>
-        `<div class="slide${i ? "" : " on"}"><div class="thumb">${projectVisual(p)}</div><div class="slide-cap"><b>${esc(p.title)}</b><span>${esc(p.code)}</span></div></div>`).join("");
+        `<div class="slide${i ? "" : " on"}"><div class="thumb">${projectVisual(p)}</div><div class="slide-cap"><b>${esc(p.title)}</b><span>${esc(p.location)}</span></div></div>`).join("");
       const apps = S.software.map((a) => `<span class="chip"><span class="${/live/i.test(a.status) ? "live" : "dev"}"></span>${esc(a.name)}</span>`).join("");
       return `
         <div class="bento">
@@ -208,19 +208,14 @@
         </div>`;
     },
 
-    projects: () => boardHead("folder", "Projects", "Structures I've designed and analysed. Project codes only; client details stay private.") +
-      `<div class="board-body grid-2">${S.projects.map((p) => `
-        <article class="card project">
-          <div class="thumb">${projectVisual(p)}</div>
-          <div class="body">
-            <div class="meta"><span>${esc(p.code)}</span><span>${esc(p.type)}</span><span>${esc(p.year)}</span></div>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.summary)}</p>
-            <div class="tags">${p.tags.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
-          </div>
-        </article>`).join("")}</div>`,
+    projects: () => boardHead("folder", "Projects", "Designing ripples that inspire lasting waves. Hover a project to see it.") +
+      `<div class="board-body proj-split">
+        <div class="card"><div class="timeline" id="projList">${S.projects.map((p, i) => `
+          <div class="tl${i ? "" : " active"}" data-i="${i}" tabindex="0"><span class="kind">${esc(p.code)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.type)} · ${esc(p.location)}</p></div><span class="yr">${esc(p.year)}</span></div>`).join("")}</div></div>
+        <div class="card project-detail" id="projDetail">${projDetail(S.projects[0])}</div>
+      </div>`,
 
-    services: () => boardHead("layers", "Services", "Structural engineering from concept to construction documents, plus the tools that make it faster.") +
+    services: () => boardHead("layers", "Services", "Serving people through structures: safe structures should be a right for everyone, not a privilege.") +
       `<div class="board-body grid-3">${S.services.map((s, i) => `
         <article class="card item"><span class="num">${pad(i + 1)}</span>
           <span class="card-icon">${icon(svcIcons[i % svcIcons.length])}</span>
@@ -302,6 +297,29 @@
       <circle cx="40" cy="40" r="10" fill="var(--accent-soft)"/>
     </svg>`;
   }
+  // Right-hand panel on the Projects page
+  function projDetail(p) {
+    return `<div class="thumb">${projectVisual(p)}</div>
+      <div class="body">
+        <div class="meta"><span>${esc(p.type)}</span><span>${esc(p.location)}</span><span class="status">${esc(p.year)}</span></div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        <div class="tags">${p.tags.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
+      </div>`;
+  }
+  // Hovering, focusing or tapping a row in a list swaps the detail panel
+  function bindHoverList(listSel, panelSel, render) {
+    const list = $(listSel), panel = $(panelSel);
+    if (!list) return;
+    const show = (row) => {
+      if (!row || row.classList.contains("active")) return;
+      list.querySelectorAll(".tl").forEach((r) => r.classList.toggle("active", r === row));
+      panel.innerHTML = render(+row.dataset.i);
+      panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    };
+    ["mouseover", "focusin", "click"].forEach((ev) => list.addEventListener(ev, (e) => show(e.target.closest(".tl"))));
+  }
+
   // Right-hand panel on the Credentials page for one item
   function credDetail(c) {
     const rating = typeof c.rating === "number"
@@ -441,6 +459,7 @@
     if (key === "") startSlideshow(); else clearInterval(slideTimer);
     if (key === "about") countUp();
     if (key === "credentials") bindCredentials();
+    if (key === "projects") bindHoverList("#projList", "#projDetail", (i) => projDetail(S.projects[i]));
   }
 
   /* ---------- Theme ---------- */
