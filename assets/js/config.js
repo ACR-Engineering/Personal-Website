@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.10.1",
+  version: "0.10.2",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -200,16 +200,13 @@ window.SITE = {
       label: "Where I started",
       text: "I began my career as a contractual engineer in government service, where my work covered cost estimating, condition inspection of bridges, and the design of public buildings and evacuation centers."
     },
-    paragraphs: [
-      "A BS Civil Engineering graduate of Central Philippine University, I passed the Civil Engineer board exam in 2021 and the Master Plumber board exam in 2022. Since then I have designed more than 80 structures, up to six storeys, in reinforced concrete and structural steel.",
-      "Every design follows NSCP 2015, ACI 318, AISC 360 and ASCE 7, backed by software and spreadsheets I build to automate design checks."
-    ],
+    paragraphs: [],
     process: [
       { step: "Understand", text: "Site, architecture, soil and budget first." },
       { step: "Model",      text: "Loads and a clean analytical model." },
       { step: "Design",     text: "Every member checked against the code." },
       { step: "Document",   text: "Drawings and calc reports you can audit." }
     ],
-    codes: ["NSCP 2015", "ACI 318", "AISC 360", "ASCE 7"]
+    codes: []                        // optional chips under the numbers; empty hides them
   }
 };

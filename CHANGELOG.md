@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-01 · v0.10.2
+### Removed
+- About: the two paragraphs under the "Where I started" callout (CPU and board exams, design codes and software).
+- About: the design-code chips (NSCP 2015, ACI 318, AISC 360, ASCE 7) under By the numbers. `about.codes` can stay empty, and the chips then hide.
+### Changed
+- The Understand / Model / Design / Document strip shows again on short windows (titles only), since the text is shorter now.
+### Verified
+- 1214 × 690: the About card fits. The smoke test passes.
+
 ## 2026-11-01 · v0.10.1
 ### Changed
 - **About intro** now uses the user's wording: "…I have design experience in residential, commercial, institutional and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines."
