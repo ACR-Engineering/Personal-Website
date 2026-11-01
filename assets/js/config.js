@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.10.3",
+  version: "0.10.4",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -200,12 +200,7 @@ window.SITE = {
     paragraphs: [
       "I have long moved past 2D drafting. My work is built on 3D Building Information Modeling (BIM) and structural design, and I have started integrating agentic super intelligence into my workflow to give clients better value."
     ],
-    process: [
-      { step: "Understand", text: "Site, architecture, soil and budget first." },
-      { step: "Model",      text: "Loads and a clean analytical model." },
-      { step: "Design",     text: "Every member checked against the code." },
-      { step: "Document",   text: "Drawings and calc reports you can audit." }
-    ],
+    process: [],                     // optional step cards along the bottom, e.g. { step: "Model", text: "..." }; empty hides them
     codes: []                        // optional chips under the numbers; empty hides them
   }
 };

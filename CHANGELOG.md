@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-01 · v0.10.4
+### Removed
+- About: the Understand / Model / Design / Document strip along the bottom. The text and By the numbers cards now fill the full height. `about.process` can stay empty, and the strip then hides.
+### Verified
+- 1214 × 690: the About page fits. The smoke test passes.
+
 ## 2026-11-01 · v0.10.3
 ### Changed
 - **About now reads as a story, in the user's words.** It opens with a small "Where I started" label, followed by one bold paragraph covering:

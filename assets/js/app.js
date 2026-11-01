@@ -253,7 +253,7 @@
           <div class="stats">${S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.value}">0</span><small>${esc(s.suffix)}</small></div><div class="lbl">${esc(s.label)}</div></div>`).join("")}</div>
           ${S.about.codes.length ? `<div class="codes">${S.about.codes.map((c) => `<span class="chip"><span class="dot"></span>${esc(c)}</span>`).join("")}</div>` : ""}
         </div>
-        <div class="process">${S.about.process.map((p, i) => `<div class="card"><span class="n">${pad(i + 1)}</span><h3>${esc(p.step)}</h3><p>${esc(p.text)}</p></div>`).join("")}</div>
+        ${S.about.process.length ? `<div class="process">${S.about.process.map((p, i) => `<div class="card"><span class="n">${pad(i + 1)}</span><h3>${esc(p.step)}</h3><p>${esc(p.text)}</p></div>`).join("")}</div>` : ""}
       </div>`,
 
     contact: () => {
