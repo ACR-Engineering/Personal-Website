@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-01 · v0.10.1
+### Changed
+- **About intro** now uses the user's wording: "…I have design experience in residential, commercial, institutional and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines."
+- The services paragraph is shortened to one sentence, on the design codes and the software and spreadsheets I build. The full services list is on the Services page.
+- The About text column is wider (1.6 : 1).
+- On windows under 760 px tall, the Understand / Model / Design / Document strip is hidden so the text fits.
+### Added
+- A **"Where I started" callout** under the intro: a career start as a contractual engineer in government service, covering cost estimating, bridge condition inspection, and the design of public buildings and evacuation centers. It's set in `about.highlight` in `config.js`.
+### Verified
+- 1214 × 690 and 1440 × 900: the About text fits with no overflow. The smoke test passes.
+
 ## 2026-11-01 · v0.10.0
 ### Changed
 - **Testimonials replaced by Design Portfolio** in the menu, the Home tile and the page (`#/portfolio`). The testimonials data and styles were removed.

@@ -248,7 +248,7 @@
 
     about: () => boardHead("user", "About", `${esc(S.profile.role)} · ${esc(S.profile.location)}`) +
       `<div class="board-body about-layout">
-        <div class="card about-text"><p class="lead">${esc(S.about.intro)}</p>${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="card about-text"><p class="lead">${esc(S.about.intro)}</p>${S.about.highlight ? `<div class="about-hl"><small>${esc(S.about.highlight.label)}</small><p>${esc(S.about.highlight.text)}</p></div>` : ""}${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
         <div class="card">${cardHead("ruler", "By the numbers", "")}
           <div class="stats">${S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.value}">0</span><small>${esc(s.suffix)}</small></div><div class="lbl">${esc(s.label)}</div></div>`).join("")}</div>
           <div class="codes">${S.about.codes.map((c) => `<span class="chip"><span class="dot"></span>${esc(c)}</span>`).join("")}</div>

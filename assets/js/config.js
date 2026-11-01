@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.10.0",
+  version: "0.10.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -194,10 +194,15 @@ window.SITE = {
 
   about: {
     /* Written for search: name, licences, firm, services and places people search for. */
-    intro: "I'm a licensed Civil Engineer and Registered Master Plumber, and the Principal Structural Engineer and owner of ACR Engineering in Iloilo City, Philippines. I design residential, commercial, institutional and government buildings across Iloilo, Panay, Negros Island and the rest of the Philippines.",
+    intro: "I'm a licensed Civil Engineer, Registered Master Plumber, and the Principal Structural Engineer and owner of ACR Engineering in Iloilo City, Philippines. I have design experience in residential, commercial, institutional and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines.",
+    /* Shown as a highlighted callout under the intro */
+    highlight: {
+      label: "Where I started",
+      text: "I began my career as a contractual engineer in government service, where my work covered cost estimating, condition inspection of bridges, and the design of public buildings and evacuation centers."
+    },
     paragraphs: [
       "A BS Civil Engineering graduate of Central Philippine University, I passed the Civil Engineer board exam in 2021 and the Master Plumber board exam in 2022. Since then I have designed more than 80 structures, up to six storeys, in reinforced concrete and structural steel.",
-      "My services cover structural analysis and design to NSCP 2015, ACI 318, AISC 360 and ASCE 7, plumbing design, building inspection and structural assessment, structural BIM modelling and construction management. I also build engineering software and spreadsheets that automate design checks and calculation reports."
+      "Every design follows NSCP 2015, ACI 318, AISC 360 and ASCE 7, backed by software and spreadsheets I build to automate design checks."
     ],
     process: [
       { step: "Understand", text: "Site, architecture, soil and budget first." },
