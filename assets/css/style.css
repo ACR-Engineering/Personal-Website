@@ -517,12 +517,54 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 .process p { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 
 /* Contact */
-.contact-list { display: grid; gap: 10px; height: 100%; align-content: center; }
-.contact-row { display: flex; align-items: center; gap: 14px; padding: clamp(8px, 1.4vh, 14px); border-radius: 14px; background: var(--card-solid); border: 1px solid var(--line); transition: border-color 0.2s; }
-.contact-row:hover { border-color: var(--accent); }
-.contact-row .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
-.contact-row small { display: block; color: var(--muted); font-size: 12px; }
-.contact-row b { font-size: 14.5px; word-break: break-word; }
+.contact-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.contact-info { display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 12px); }
+.contact-title { font-size: clamp(22px, 3.6vh, 32px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.contact-text { color: var(--ink-2); font-size: clamp(13px, 1.9vh, 14.5px); line-height: 1.55; }
+.contact-items { margin-top: auto; display: grid; gap: clamp(10px, 1.8vh, 18px); padding-top: clamp(8px, 1.6vh, 16px); border-top: 1px solid var(--line); }
+.contact-item { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; line-height: 1.5; }
+.contact-item small { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.contact-item a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; width: fit-content; }
+.contact-item a:hover { color: var(--accent); }
+.contact-item .icon { width: 15px; height: 15px; color: var(--accent); }
+
+/* Inquiry form in the dark card (its text colour is --bg, so it flips with the theme) */
+.inquiry { gap: clamp(6px, 1.1vh, 10px); }
+.inquiry .hp { position: absolute; left: -9999px; }
+.inquiry label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 600; color: color-mix(in srgb, var(--bg) 70%, transparent); min-width: 0; }
+.inquiry input, .inquiry select, .inquiry textarea {
+  font: inherit; font-size: 13.5px; font-weight: 500; color: var(--bg);
+  background: color-mix(in srgb, var(--bg) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+  border-radius: 10px; padding: clamp(6px, 1.1vh, 9px) 11px; width: 100%; outline: none; transition: border-color 0.2s;
+}
+.inquiry input::placeholder, .inquiry textarea::placeholder { color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.inquiry input:focus, .inquiry select:focus, .inquiry textarea:focus { border-color: var(--accent); }
+.inquiry select option { color: #0f1b2d; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f-brief { flex: 1; min-height: 0; }
+.f-brief textarea { flex: 1; min-height: 44px; resize: none; }
+.drop { display: flex; align-items: center; gap: 12px; padding: clamp(8px, 1.5vh, 14px); border: 1.5px dashed color-mix(in srgb, var(--bg) 30%, transparent); border-radius: 12px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); outline: none; }
+.drop-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); flex: none; }
+.drop-ic .icon { color: #fff; }
+.drop b { display: block; font-size: 13.5px; }
+.drop u { color: var(--accent); text-underline-offset: 2px; }
+.drop small { display: block; font-size: 11.5px; color: color-mix(in srgb, var(--bg) 60%, transparent); margin-top: 2px; }
+.file-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.file-list:empty { display: none; }
+.file-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 6px 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 10%, transparent); font-size: 12px; }
+.file-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.file-chip small { color: color-mix(in srgb, var(--bg) 55%, transparent); }
+.file-chip .icon { width: 14px; height: 14px; }
+.file-chip button { display: grid; place-items: center; width: 20px; height: 20px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.file-chip button:hover { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+.f-foot { display: flex; align-items: center; gap: 12px; }
+.f-status { flex: 1; font-size: 12px; line-height: 1.4; color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.f-status.ok { color: #4ade80; }
+.f-status.err { color: #f87171; }
+.inquiry .btn { margin-top: 0; flex: none; }
+.inquiry .btn:disabled { opacity: 0.6; cursor: wait; }
 .cta-card { background: var(--ink) !important; color: var(--bg); border: 0 !important; display: flex; flex-direction: column; }
 .cta-card .card-desc { color: color-mix(in srgb, var(--bg) 70%, transparent); }
 .cta-card h3 { font-size: clamp(20px, 3vh, 26px); font-weight: 800; line-height: 1.15; margin-top: 12px; }
@@ -595,7 +637,7 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
   .span-3, .span-4 { grid-column: span 6; }
   .span-6 { grid-column: span 12; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .split, .about-layout, .proj-split { grid-template-columns: 1fr; }
+  .split, .about-layout, .proj-split, .contact-split, .f-row { grid-template-columns: 1fr; }
   .project-detail .thumb { min-height: 220px; }
   .process { grid-template-columns: repeat(2, 1fr); }
   .badge-card { min-height: 260px; }

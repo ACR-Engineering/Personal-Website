@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.8.0",
+  version: "0.9.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -13,7 +13,7 @@ window.SITE = {
     role: "Civil/Structural Engineer · Master Plumber",
     location: "Iloilo City, Philippines",
     photo: "",                       // e.g. "assets/img/profile.jpg"; empty shows initials
-    email: "hello@example.com",      // [your public email]
+    email: "acr.engineering10@gmail.com", // public email (same as the ACR site)
     phone: "",                       // optional, e.g. "+63 9xx xxx xxxx"
     available: true,                 // shows the green "Open for projects" dot
     socials: {
@@ -161,6 +161,24 @@ window.SITE = {
     { title: "Evacuation Simulation",              text: "Performance-based, agent-based evacuation studies: occupant movement, egress efficiency, crowd behaviour and emergency scenarios." },
     { title: "Other Services",                     text: "Multidisciplinary engineering beyond core structural design: planning, analysis, documentation and construction support." }
   ],
+
+  /* Contact page: left card follows the ACR site's contact section; the right card is the inquiry form.
+     The form posts to Formspree (same form as the ACR site). File uploads need a paid Formspree plan. */
+  contact: {
+    tag: "Get in touch",
+    title: "Let's build something remarkable.",
+    text: "Tell me about your project. I'll review your brief and reply within two business days with the scope and a timeline.",
+    office: ["ACR Engineering", "Iloilo City, 5000"],
+    socials: [
+      { icon: "instagram", label: "instagram.com/acrengineering",  url: "https://www.instagram.com/acrengineering/" },
+      { icon: "facebook",  label: "facebook.com/acrengineering10", url: "https://www.facebook.com/acrengineering10" }
+    ],
+    form: {
+      action: "https://formspree.io/f/xnjrvkdr",
+      subject: "New Project Inquiry - Portfolio Website",
+      maxMB: 25                       // total size of attached PDFs
+    }
+  },
 
   testimonials: [
     { name: "Client 1", role: "[Role] · Residential", quote: "[A short quote from a client about working together.]" },

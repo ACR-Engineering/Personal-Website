@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-01 · v0.9.0
+### Changed
+- **Contact, left card**: now follows the ACR Engineering site's contact section. It has a "Get in touch" heading, "Let's build something remarkable.", a two-business-day reply line, and Office (ACR Engineering, Iloilo City 5000), Email and Socials (Instagram, Facebook).
+- The public email is now acr.engineering10@gmail.com, the same as the ACR site.
+### Added
+- **Contact, right card**: an inquiry form that posts to Formspree (`xnjrvkdr`, the same form as the ACR site). It has name, email, phone, project type (the 6 services) and a project brief.
+  - **PDF drag-and-drop or browse**: several PDFs, up to 25 MB in total, shown as removable chips. Non-PDF files are rejected.
+  - The form sends without leaving the page and shows a success or error message, including Formspree's own reason, with the email as a fallback. A hidden spam trap field (`_gotcha`) is included.
+- Contact details live in a new `contact` block in `config.js`.
+### Verified
+- 1214 × 690: the form fits with a file attached. The PDF filter, size limit and required-field message work. The smoke test passes. No real submission was sent.
+- Formspree accepts file uploads only on paid plans; on the free plan it returns an error, which the form shows.
+
 ## 2026-11-01 · v0.8.0
 ### Changed
 - **About** subtitle: "Civil/Structural Engineer · Master Plumber · Iloilo City, Philippines". The browser tab title now reads "… · Civil/Structural Engineer · Iloilo City".
