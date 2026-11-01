@@ -27,9 +27,6 @@
     arrow: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
     send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
-    upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
-    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>',
-    close: '<path d="M6 6l12 12M18 6 6 18"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>',
     beam: '<path d="M3 6h18M3 18h18M12 6v12"/>',
     frame: '<path d="M4 21V5M20 21V5M4 5h16M4 12h16"/>',
@@ -268,12 +265,12 @@
             <h3 class="contact-title">${esc(C.title)}</h3>
             <p class="contact-text">${esc(C.text)}</p>
             <div class="contact-items">
-              <div class="contact-item"><small>Office</small><span>${C.office.map(esc).join("<br>")}</span></div>
+              <div class="contact-item"><small>Practice</small><span>${C.office.map(esc).join("<br>")}</span></div>
               <div class="contact-item"><small>Email</small><a href="mailto:${esc(email)}">${esc(email)}</a></div>
-              <div class="contact-item"><small>Socials</small>${C.socials.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${icon(x.icon)}${esc(x.label)}</a>`).join("")}</div>
+              <div class="contact-item"><small>See the work</small>${C.socials.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${icon(x.icon)}${esc(x.label)}</a>`).join("")}</div>
             </div>
           </div>
-          <form class="card cta-card inquiry" id="inquiry" action="${esc(C.form.action)}" method="POST" enctype="multipart/form-data" novalidate>
+          <form class="card cta-card inquiry" id="inquiry" action="${esc(C.form.action)}" method="POST" novalidate>
             <span class="eyebrow">Send an inquiry</span>
             <input type="hidden" name="_subject" value="${esc(C.form.subject)}">
             <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -285,13 +282,7 @@
               <label>Phone<input type="tel" name="phone" placeholder="+63 9XX XXX XXXX" autocomplete="tel"></label>
               <label>Project type<select name="project_type"><option value="">Select a service…</option>${S.services.map((v) => `<option>${esc(v.title)}</option>`).join("")}</select></label>
             </div>
-            <label class="f-brief">Project brief<textarea name="message" required placeholder="Location, building type, number of storeys, timeline…"></textarea></label>
-            <div class="drop" id="drop" tabindex="0" role="button" aria-label="Attach PDF plans">
-              <input type="file" id="files" accept="application/pdf,.pdf" multiple hidden>
-              <span class="drop-ic">${icon("upload")}</span>
-              <div><b>Drop PDF plans here or <u>browse</u></b><small>Architectural plans, soil report · PDF, up to ${C.form.maxMB} MB total</small></div>
-            </div>
-            <div class="file-list" id="fileList"></div>
+            <label class="f-brief">Project brief<textarea name="message" required placeholder="Location, building type, number of storeys, floor area, timeline… If you have plans, mention it and I'll ask for them by email."></textarea></label>
             <div class="f-foot">
               <p class="f-status" id="fStatus" role="status"></p>
               <button class="btn" type="submit" id="fSend">Send inquiry ${icon("send")}</button>
@@ -467,47 +458,21 @@
     });
   }
 
-  /* ---------- Contact form: PDF drag-and-drop + Formspree ---------- */
+  /* ---------- Contact form: posts to Formspree without leaving the page ---------- */
   function bindInquiry() {
-    const form = $("#inquiry"), drop = $("#drop"), input = $("#files"), list = $("#fileList"), status = $("#fStatus"), send = $("#fSend");
-    const maxBytes = S.contact.form.maxMB * 1024 * 1024;
-    let files = [];
+    const form = $("#inquiry"), status = $("#fStatus"), send = $("#fSend");
     const say = (msg, kind) => { status.textContent = msg; status.className = "f-status" + (kind ? " " + kind : ""); };
-    const mb = (n) => (n / 1048576).toFixed(1) + " MB";
-    const draw = () => {
-      list.innerHTML = files.map((f, i) => `<span class="file-chip">${icon("file")}<span>${esc(f.name)}</span><small>${mb(f.size)}</small><button type="button" data-i="${i}" aria-label="Remove ${esc(f.name)}">${icon("close")}</button></span>`).join("");
-    };
-    const add = (picked) => {
-      const pdfs = [...picked].filter((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
-      say(pdfs.length < picked.length ? "Only PDF files can be attached." : "", pdfs.length < picked.length ? "err" : "");
-      for (const f of pdfs) {
-        if (files.some((g) => g.name === f.name && g.size === f.size)) continue;
-        if (files.reduce((t, g) => t + g.size, 0) + f.size > maxBytes) { say(`Attachments are limited to ${S.contact.form.maxMB} MB in total.`, "err"); break; }
-        files.push(f);
-      }
-      draw();
-    };
-    drop.addEventListener("click", () => input.click());
-    drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
-    input.addEventListener("change", () => { add(input.files); input.value = ""; });
-    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
-    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
-    drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
-    list.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { files.splice(+b.dataset.i, 1); draw(); } });
-
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const bad = [...form.querySelectorAll("[required]")].find((el) => !el.value.trim() || !el.checkValidity());
       if (bad) { say(bad.type === "email" && bad.value.trim() ? "Please enter a valid email address." : "Please fill in your name, email and project brief.", "err"); bad.focus(); return; }
-      const data = new FormData(form);
-      files.forEach((f) => data.append("upload", f, f.name));
       send.disabled = true;
-      say(files.length ? "Uploading plans and sending…" : "Sending…");
+      say("Sending…");
       try {
-        const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (res.ok) { form.reset(); files = []; draw(); say("Inquiry sent. I'll reply within two business days.", "ok"); return; }
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (res.ok) { form.reset(); say("Inquiry sent. I'll reply within two business days.", "ok"); return; }
         const j = await res.json().catch(() => ({}));
-        const why = (j.errors || []).map((x) => x.message).join(" ") || `Error ${res.status}.`;
+        const why = (j.errors || []).map((x) => x.message.replace(/\.?$/, ".")).join(" ") || `Error ${res.status}.`;
         say(`Couldn't send: ${why} Please email ${S.profile.email} instead.`, "err");
       } catch (err) {
         say(`Couldn't reach the server. Please email ${S.profile.email} instead.`, "err");

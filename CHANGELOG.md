@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-01 · v0.9.1
+### Changed
+- **PDF upload removed** from the Contact form. Formspree refused attachments ("File Uploads Not Permitted") because the account is on the free plan. The project brief box now fills the space (about 160 px tall at 1214 × 690). Its placeholder asks clients to mention any plans, which you then request by email.
+- **Left card reworded** so it's no longer a copy of the ACR site: "Start a project", "Got plans on the table? Let's make them stand.", a new intro, and the labels Practice / Email / See the work. The facts are unchanged.
+### Fixed
+- Formspree error messages now end with a full stop before "Please email …".
+### Verified
+- A live test without an attachment was accepted by Formspree. The PDF test was refused, which led to this change.
+- 1214 × 690: both cards fit, and the empty-form message shows. The smoke test passes.
+
 ## 2026-11-01 · v0.9.0
 ### Changed
 - **Contact, left card**: now follows the ACR Engineering site's contact section. It has a "Get in touch" heading, "Let's build something remarkable.", a two-business-day reply line, and Office (ACR Engineering, Iloilo City 5000), Email and Socials (Instagram, Facebook).

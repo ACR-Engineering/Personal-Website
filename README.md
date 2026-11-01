@@ -12,7 +12,7 @@ Everything you see comes from **`assets/js/config.js`**: name, photo, socials, h
 Public site: no client names, licence numbers or other IDs.
 
 ## Contact form
-The inquiry form on the Contact page posts to Formspree (`contact.form.action` in `config.js`) with any attached PDFs as `upload`. Formspree accepts file attachments only on a paid plan.
+The inquiry form on the Contact page posts to Formspree (`contact.form.action` in `config.js`). It sends text only: the account is on the free plan, which refuses file attachments.
 
 ## Certificates
 The slideshow images in `assets/img/certificates/` are made from the PDF certificates with `tools/convert.py`. `tools/redact.py` then blurs the licence numbers, signatures and QR codes, using the areas in `tools/boxes.json`. Always run the redact step before committing new certificate images. This repo is public.

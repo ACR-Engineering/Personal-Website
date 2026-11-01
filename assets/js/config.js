@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.9.0",
+  version: "0.9.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -162,21 +162,20 @@ window.SITE = {
     { title: "Other Services",                     text: "Multidisciplinary engineering beyond core structural design: planning, analysis, documentation and construction support." }
   ],
 
-  /* Contact page: left card follows the ACR site's contact section; the right card is the inquiry form.
-     The form posts to Formspree (same form as the ACR site). File uploads need a paid Formspree plan. */
+  /* Contact page: left card = how to reach me (same details as the ACR site, own wording);
+     right card = inquiry form posted to Formspree (same form as the ACR site, text only). */
   contact: {
-    tag: "Get in touch",
-    title: "Let's build something remarkable.",
-    text: "Tell me about your project. I'll review your brief and reply within two business days with the scope and a timeline.",
-    office: ["ACR Engineering", "Iloilo City, 5000"],
+    tag: "Start a project",
+    title: "Got plans on the table? Let's make them stand.",
+    text: "Tell me what you're building, where, and when you need it. I read every brief myself and reply within two business days with a proposed scope and timeline.",
+    office: ["ACR Engineering", "Iloilo City, Philippines 5000"],
     socials: [
       { icon: "instagram", label: "instagram.com/acrengineering",  url: "https://www.instagram.com/acrengineering/" },
       { icon: "facebook",  label: "facebook.com/acrengineering10", url: "https://www.facebook.com/acrengineering10" }
     ],
     form: {
       action: "https://formspree.io/f/xnjrvkdr",
-      subject: "New Project Inquiry - Portfolio Website",
-      maxMB: 25                       // total size of attached PDFs
+      subject: "New Project Inquiry - Portfolio Website"
     }
   },
 
