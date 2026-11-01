@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.4.2",
+  version: "0.5.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -92,12 +92,21 @@ window.SITE = {
   ],
 
   credentials: {
-    badge: { title: "Licensed Civil Engineer", issuer: "PRC Philippines" },   // [confirm]
+    badge: { title: "Civil Engineer · Master Plumber", issuer: "Licensed by PRC Philippines" },
+    verifyUrl: "https://verification.prc.gov.ph/",   // PRC online licence verification
+    /* Hovering a row on the Credentials page shows it in the right panel.
+       icon: "building" | "plumbing" | "education"; rating = board exam rating in %;
+       verify: true shows the PRC verification button. Never put licence numbers here. */
     items: [
-      { kind: "Licence",       title: "Civil Engineer",                 issuer: "Professional Regulation Commission", year: "[year]" },
-      { kind: "Education",     title: "BS Civil Engineering",           issuer: "[University]",                       year: "[year]" },
-      { kind: "Membership",    title: "[Professional organisation]",    issuer: "[e.g. ASEP / PICE]",                 year: "[year]" },
-      { kind: "Certification", title: "[Certification or training]",    issuer: "[Issuer]",                           year: "[year]" }
+      { kind: "Licence",   title: "Civil Engineer", badge: "Licensed Civil Engineer",
+        issuer: "Professional Regulation Commission", year: "2021",
+        icon: "building", rating: 86.6, verify: true },
+      { kind: "Licence",   title: "Master Plumber", badge: "Registered Master Plumber",
+        issuer: "Professional Regulation Commission", year: "2022",
+        icon: "plumbing", rating: 78.2, verify: true },
+      { kind: "Education", title: "BS Civil Engineering", badge: "BS Civil Engineering",
+        issuer: "Central Philippine University", year: "2020",
+        icon: "education" }
     ]
   },
 

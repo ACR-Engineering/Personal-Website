@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-01 · v0.5.0
+### Added
+- Credentials page is interactive. Hovering, focusing or tapping a row on the left swaps the right panel to that credential, with a short animation.
+- Right panel: the badge moved to the top, followed by the credential's own label, the year and issuer, a board exam rating bar with a 70% passing marker, and a "Verify my licence on PRC" button (https://verification.prc.gov.ph/) for licences.
+- Badge icon changes per credential: a building for Civil Engineer, a faucet for Master Plumber, a graduation cap for education.
+### Changed
+- Real credentials:
+  - Civil Engineer licence, 2021, rating 86.6%
+  - Master Plumber licence, 2022, rating 78.2%
+  - BS Civil Engineering, Central Philippine University, 2020
+  - The placeholder membership and certification rows were removed.
+- The Home credentials card now reads "Civil Engineer · Master Plumber, licensed by PRC Philippines".
+### Verified
+- Hovered all three rows: the panel, icon, rating and button swap correctly. Checked the Home card. No console errors, and the smoke test passes.
+
 ## 2026-11-01 · v0.4.2
 ### Changed
 - The name stays on one line in the sidebar. The font shrinks automatically until the full name fits (about 14 px for the current name), and the verified badge scales with it.

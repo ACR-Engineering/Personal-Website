@@ -236,11 +236,11 @@
           ${a.link ? `<div class="link-row"><a href="${esc(a.link)}" target="_blank" rel="noopener">Visit ${icon("arrow")}</a></div>` : ""}
         </article>`).join("")}</div>`,
 
-    credentials: () => boardHead("award", "Credentials", "Licences, education and certifications.") +
+    credentials: () => boardHead("award", "Credentials", "Licences and education. Hover a row to see its details.") +
       `<div class="board-body split">
-        <div class="card"><div class="timeline">${S.credentials.items.map((c) => `
-          <div class="tl"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join("")}</div></div>
-        <div class="card badge-card">${badgeArt()}<span class="chip badge-chip">${icon("check")}${esc(S.credentials.badge.title)}</span><p class="card-desc">${esc(S.credentials.badge.issuer)}</p></div>
+        <div class="card"><div class="timeline" id="credList">${S.credentials.items.map((c, i) => `
+          <div class="tl${i ? "" : " active"}" data-i="${i}" tabindex="0"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join("")}</div></div>
+        <div class="card badge-card" id="credDetail">${credDetail(S.credentials.items[0])}</div>
       </div>`,
 
     testimonials: () => boardHead("quote", "Testimonials", "What the people I work with say about the work.") +
@@ -302,7 +302,41 @@
       <circle cx="40" cy="40" r="10" fill="var(--accent-soft)"/>
     </svg>`;
   }
-  function badgeArt() {
+  // Right-hand panel on the Credentials page for one item
+  function credDetail(c) {
+    const rating = typeof c.rating === "number"
+      ? `<div class="rating">
+          <div class="rating-head"><span>Board exam rating</span><b>${c.rating.toFixed(1)}%</b></div>
+          <div class="rating-bar"><i style="width:${Math.min(100, c.rating)}%"></i><em style="left:70%" title="Passing rating 70%"></em></div>
+          <div class="rating-foot"><span>0</span><span>70% passing</span><span>100</span></div>
+        </div>` : "";
+    const verify = c.verify && S.credentials.verifyUrl
+      ? `<a class="btn verify" href="${esc(S.credentials.verifyUrl)}" target="_blank" rel="noopener">${icon("check")}Verify my licence on PRC</a>` : "";
+    return `${badgeArt(c.icon)}
+      <span class="chip badge-chip">${icon("check")}${esc(c.badge || c.title)}</span>
+      <div class="cred-info"><span class="eyebrow">${esc(c.kind)} · ${esc(c.year)}</span><p>${esc(c.issuer)}</p></div>
+      ${rating}${verify}`;
+  }
+  function bindCredentials() {
+    const list = $("#credList"), panel = $("#credDetail");
+    if (!list) return;
+    const show = (row) => {
+      if (!row || row.classList.contains("active")) return;
+      list.querySelectorAll(".tl").forEach((r) => r.classList.toggle("active", r === row));
+      panel.innerHTML = credDetail(S.credentials.items[+row.dataset.i]);
+      panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    };
+    ["mouseover", "focusin", "click"].forEach((ev) => list.addEventListener(ev, (e) => show(e.target.closest(".tl"))));
+  }
+
+  const BADGE_GLYPHS = {
+    building: '<path d="M0 34h40M4 34V14L20 4l16 10v20M4 14h32M14 34V22h12v12"/>',
+    // pipe with a gate valve, spout and a drop
+    plumbing: '<path d="M0 10v10M0 15h22a7 7 0 0 1 7 7v3"/><path d="M12 15V7M7 7h10"/><path d="M29 29c-2.4 3.2-3.6 5-3.6 6.6a3.6 3.6 0 0 0 7.2 0c0-1.6-1.2-3.4-3.6-6.6Z"/>',
+    // graduation cap
+    education: '<path d="M0 14 20 6l20 8-20 8Z"/><path d="M8 18v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M38 15v11"/>'
+  };
+  function badgeArt(glyph = "building") {
     const ticks = Array.from({ length: 36 }, (_, i) => {
       const a = (i * 10 * Math.PI) / 180, r1 = 58, r2 = i % 3 ? 61 : 64;
       return `M${(66 + r1 * Math.cos(a)).toFixed(1)} ${(66 + r1 * Math.sin(a)).toFixed(1)}L${(66 + r2 * Math.cos(a)).toFixed(1)} ${(66 + r2 * Math.sin(a)).toFixed(1)}`;
@@ -312,7 +346,7 @@
       <circle cx="66" cy="66" r="50" fill="var(--card-solid)" stroke="var(--line)" stroke-width="6"/>
       <circle cx="66" cy="66" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4"/>
       <g transform="translate(46 44)" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 34h40M4 34V14L20 4l16 10v20M4 14h32M14 34V22h12v12"/>
+        ${BADGE_GLYPHS[glyph] || BADGE_GLYPHS.building}
       </g>
       <path d="M50 92l-6 18 10-4 6 8 6-18M82 92l6 18-10-4-6 8-6-18" fill="var(--accent)" opacity=".85"/>
     </svg></div>`;
@@ -358,6 +392,7 @@
     view.scrollTop = 0;
     if (key === "") startSlideshow(); else clearInterval(slideTimer);
     if (key === "about") countUp();
+    if (key === "credentials") bindCredentials();
   }
 
   /* ---------- Theme ---------- */
