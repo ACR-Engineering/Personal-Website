@@ -26,7 +26,7 @@ for f in [".nojekyll", "README.md", "CHANGELOG.md"]:
 
 config = (ROOT / "assets/js/config.js").read_text(encoding="utf-8")
 for key in ["profile:", "hero:", "background:", "tools:", "stats:", "projects:",
-            "software:", "credentials:", "services:", "testimonials:", "about:"]:
+            "software:", "credentials:", "services:", "portfolio:", "about:"]:
     check(key in config, f"config.js has {key[:-1]}")
 
 check(re.search(r'mode:\s*"(mesh|contour|grid)"', config) is not None, "background mode is valid")
@@ -41,7 +41,7 @@ for f in certs:
     check((ROOT / "assets/img/certificates" / f).is_file(), f"certificate image exists: {f}")
 
 app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
-for route in ["projects", "services", "software", "credentials", "testimonials", "about", "contact"]:
+for route in ["projects", "services", "software", "credentials", "portfolio", "about", "contact"]:
     check(f'["{route}"' in app and re.search(rf"\b{route}:", app) is not None, f"route #{route} defined and in nav")
 
 print(f"\n{'ALL PASSED' if not failures else f'{len(failures)} FAILED'}")

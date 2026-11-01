@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.9.1",
+  version: "0.10.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -179,10 +179,17 @@ window.SITE = {
     }
   },
 
-  testimonials: [
-    { name: "Client 1", role: "[Role] · Residential", quote: "[A short quote from a client about working together.]" },
-    { name: "Client 2", role: "[Role] · Commercial",  quote: "[A short quote from a client about working together.]" },
-    { name: "Client 3", role: "[Role] · Contractor",  quote: "[A short quote from a client about working together.]" }
+  /* Design Portfolio: samples of design work (models, plans, details, reports).
+     image: a picture in assets/img/portfolio/ (blur client names, licence numbers, signatures and QR codes first),
+     or leave it empty to show a blueprint drawing (thumb: "frame" | "truss" | "plan" | "foundation" | "wall").
+     Clicking a card with an image opens it full size. */
+  portfolio: [
+    { category: "3D Model",        title: "[ETABS model of a 5-storey RC building]", note: "[Analytical model: SMRF, mat foundation, response spectrum]", image: "", thumb: "frame" },
+    { category: "Structural Plans", title: "[Framing plan]",                         note: "[Beams, slabs and column schedule]",                         image: "", thumb: "plan" },
+    { category: "Details",          title: "[Foundation details]",                   note: "[Mat / isolated footing sections and rebar]",               image: "", thumb: "foundation" },
+    { category: "Steel",            title: "[Steel truss roof]",                     note: "[Long-span truss for a covered court]",                     image: "", thumb: "truss" },
+    { category: "Details",          title: "[Shear wall and column details]",        note: "[Boundary elements, ties and splices]",                     image: "", thumb: "wall" },
+    { category: "Calc Report",      title: "[Design calculation report]",            note: "[Line-by-line NSCP 2015 checks]",                           image: "", thumb: "plan" }
   ],
 
   about: {

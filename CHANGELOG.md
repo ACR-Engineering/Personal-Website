@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-01 · v0.10.0
+### Changed
+- **Testimonials replaced by Design Portfolio** in the menu, the Home tile and the page (`#/portfolio`). The testimonials data and styles were removed.
+### Added
+- **Design Portfolio page**: 6 work cards in a 3 × 2 grid (3D Model, Structural Plans, Details, Steel, Details, Calc Report), each with a category chip, a title and a one-line note.
+  - Each card shows its blueprint drawing until a real image is set in `config.js` → `portfolio[].image`. Cards with an image open it full size on click.
+  - The text is still a `[placeholder]`.
+- Home tile: a 2 × 2 mosaic of the first four portfolio pictures.
+### Verified
+- 1214 × 690: the Design Portfolio page and Home fit. The smoke test now checks `portfolio` and passes.
+
 ## 2026-11-01 · v0.9.1
 ### Changed
 - **PDF upload removed** from the Contact form. Formspree refused attachments ("File Uploads Not Permitted") because the account is on the free plan. The project brief box now fills the space (about 160 px tall at 1214 × 690). Its placeholder asks clients to mention any plans, which you then request by email.

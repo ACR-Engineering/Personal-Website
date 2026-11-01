@@ -15,7 +15,7 @@
     layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
     code: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/>',
     award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
-    quote: '<path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/>',
+    gallery: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/><path d="m6.5 9.5 2-3 2 3M15 6.5h3M15 9h2"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     phone: '<path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
@@ -108,7 +108,7 @@
     ["services", "Services", "layers"],
     ["software", "Software", "code"],
     ["credentials", "Credentials", "award"],
-    ["testimonials", "Testimonials", "quote"],
+    ["portfolio", "Design Portfolio", "gallery"],
     ["about", "About", "user"],
     ["contact", "Contact", "mail"]
   ];
@@ -202,9 +202,9 @@
             <ul class="svc-list">${S.services.slice(0, 5).map((s, i) => `<li><span class="ic">${icon(svcIcons[i % svcIcons.length])}</span><span class="t">${esc(s.title)}</span><span class="n">${pad(i + 1)}</span></li>`).join("")}</ul>
           </a>
 
-          <a class="card span-4" href="#/testimonials">${arrow}
-            ${cardHead("quote", "Testimonials", "What the people I work with say.")}
-            <div class="quote-stack">${S.testimonials.slice(0, 3).map((t) => `<div class="quote-mini"><b>${esc(t.name)}</b><p>${esc(t.role)}</p></div>`).join("")}</div>
+          <a class="card span-4" href="#/portfolio">${arrow}
+            ${cardHead("gallery", "Design Portfolio", "Models, plans and details from my design work.")}
+            <div class="pf-mosaic">${S.portfolio.slice(0, 4).map((w) => `<div class="thumb">${projectVisual(w)}</div>`).join("")}</div>
           </a>
         </div>`;
     },
@@ -239,11 +239,12 @@
         <div class="card badge-card" id="credDetail">${credDetail(S.credentials.items[0])}</div>
       </div>`,
 
-    testimonials: () => boardHead("quote", "Testimonials", "What the people I work with say about the work.") +
-      `<div class="board-body grid-3">${S.testimonials.map((t) => `
-        <blockquote class="card quote"><span class="mark">“</span><p>${esc(t.quote)}</p>
-          <footer><span class="who">${esc(t.name.slice(0, 1))}</span><div><b>${esc(t.name)}</b><span>${esc(t.role)}</span></div></footer>
-        </blockquote>`).join("")}</div>`,
+    portfolio: () => boardHead("gallery", "Design Portfolio", "Samples of my design work: analysis models, structural plans, details and calculation reports.") +
+      `<div class="board-body grid-3 pf-grid">${S.portfolio.map((w, i) => `
+        <article class="card pf-card${w.image ? " has-img" : ""}" data-i="${i}"${w.image ? ' tabindex="0" role="button"' : ""}>
+          <div class="thumb">${projectVisual(w)}<span class="chip sm pf-cat">${esc(w.category)}</span></div>
+          <div class="pf-text"><h3>${esc(w.title)}</h3><p>${esc(w.note)}</p></div>
+        </article>`).join("")}</div>`,
 
     about: () => boardHead("user", "About", `${esc(S.profile.role)} · ${esc(S.profile.location)}`) +
       `<div class="board-body about-layout">
@@ -458,6 +459,15 @@
     });
   }
 
+  /* ---------- Design Portfolio: open a work image full size ---------- */
+  function bindPortfolio() {
+    document.querySelectorAll(".pf-card.has-img").forEach((c) => {
+      const open = () => window.open(S.portfolio[+c.dataset.i].image, "_blank", "noopener");
+      c.addEventListener("click", open);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+    });
+  }
+
   /* ---------- Contact form: posts to Formspree without leaving the page ---------- */
   function bindInquiry() {
     const form = $("#inquiry"), status = $("#fStatus"), send = $("#fSend");
@@ -497,6 +507,7 @@
     if (key === "about") countUp();
     if (key === "credentials") bindCredentials();
     if (key === "contact") bindInquiry();
+    if (key === "portfolio") bindPortfolio();
     if (key === "projects") bindHoverList("#projList", "#projDetail", (i) => projDetail(S.projects[i]));
   }
 

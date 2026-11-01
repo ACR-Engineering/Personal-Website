@@ -3,7 +3,7 @@
 Personal portfolio and credentials site in a dashboard (bento) layout with a live structural-engineering background. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as is.
 
 ## Edit the content
-Everything you see comes from **`assets/js/config.js`**: name, photo, socials, hero text, tools, projects, software, credentials, services, testimonials and the About page. Text in `[square brackets]` is a placeholder.
+Everything you see comes from **`assets/js/config.js`**: name, photo, socials, hero text, tools, projects, software, credentials, services, design portfolio and the About page. Text in `[square brackets]` is a placeholder.
 
 - **Photo:** put it at `assets/img/profile.jpg` and set `photo: "assets/img/profile.jpg"`.
 - **Project images:** set `image: "assets/img/<file>.jpg"` on a project; otherwise a blueprint drawing is used (`thumb`: `frame`, `truss`, `plan`, `foundation`, `wall`).
