@@ -173,7 +173,7 @@
           <a class="card span-6 projects-card" href="#/projects">${arrow}
             <div class="card-body">
               ${cardHead("folder", "Projects", "Structures designed and analysed, from homes to long-span roofs.")}
-              <div class="mini-list">${S.projects.slice(0, 3).map((p) => `<div><span>${esc(p.title)}</span><span>${esc(p.year)}</span></div>`).join("")}</div>
+              <div class="mini-list">${S.projects.slice(0, 3).map((p) => `<div><span>${esc(p.title)}</span></div>`).join("")}</div>
             </div>
             <div class="slideshow" id="slideshow"><div class="dots">${S.projects.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>${slides}</div>
           </a>
@@ -198,7 +198,7 @@
 
           <a class="card span-4" href="#/services">${arrow}
             ${cardHead("layers", "Services", "What I do for owners, architects and builders.")}
-            <ul class="svc-list">${S.services.slice(0, 5).map((s, i) => `<li><span class="ic">${icon(svcIcons[i % svcIcons.length])}</span>${esc(s.title)}<span class="n">${pad(i + 1)}</span></li>`).join("")}</ul>
+            <ul class="svc-list">${S.services.slice(0, 5).map((s, i) => `<li><span class="ic">${icon(svcIcons[i % svcIcons.length])}</span><span class="t">${esc(s.title)}</span><span class="n">${pad(i + 1)}</span></li>`).join("")}</ul>
           </a>
 
           <a class="card span-4" href="#/testimonials">${arrow}

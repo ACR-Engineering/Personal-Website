@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.7.0",
+  version: "0.7.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",

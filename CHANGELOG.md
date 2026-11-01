@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-01 · v0.7.1
+### Fixed
+- Home Projects card: the photo preview was squeezed to a sliver on mid-size windows, because the long project titles in the list set the column width. The columns are now fixed shares, so the preview gets its full width.
+- Slide caption: the title and location now sit on two lines, so the title is no longer cut to "2..".
+- Card descriptions show again on shorter windows, clamped to 3 lines (2 under 760 px tall). They hide only under 640 px tall.
+- The Home project list and services list cut long titles with "…" instead of pushing past the card edge. The "Ongoing" column was dropped from the Home project list to give the titles room.
+- Service descriptions on the Services page are clamped on short windows instead of being cut mid-line.
+### Verified
+- 1214 × 690 (the user's pane) and 1440 × 900: no overflowing rows, and the board fits. No console errors, and the smoke test passes.
+
 ## 2026-11-01 · v0.7.0
 ### Changed
 - **Projects** now shows the 5 real ACR Engineering projects from acrengineeringph.com:
