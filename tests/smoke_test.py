@@ -35,6 +35,11 @@ code_only = re.sub(r"/\*.*?\*/|//[^\n]*", "", config, flags=re.S)
 for img in re.findall(r'(?:photo|image):\s*"([^"]+)"', code_only):
     check((ROOT / img).is_file(), f"config image exists: {img}")
 
+certs = re.findall(r'file:\s*"([^"]+)"', code_only)
+check(len(certs) > 0, f"config lists {len(certs)} certificate images")
+for f in certs:
+    check((ROOT / "assets/img/certificates" / f).is_file(), f"certificate image exists: {f}")
+
 app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
 for route in ["projects", "services", "software", "credentials", "testimonials", "about", "contact"]:
     check(f'["{route}"' in app and re.search(rf"\b{route}:", app) is not None, f"route #{route} defined and in nav")

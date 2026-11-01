@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.5.0",
+  version: "0.6.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -95,18 +95,52 @@ window.SITE = {
     badge: { title: "Civil Engineer · Master Plumber", issuer: "Licensed by PRC Philippines" },
     verifyUrl: "https://verification.prc.gov.ph/",   // PRC online licence verification
     /* Hovering a row on the Credentials page shows it in the right panel.
-       icon: "building" | "plumbing" | "education"; rating = board exam rating in %;
-       verify: true shows the PRC verification button. Never put licence numbers here. */
+       icon: "building" | "plumbing" | "membership" | "education"; rating = board exam rating in %;
+       verify: true shows the PRC verification button; link adds a website button;
+       gallery: true shows the certificate slideshow below instead of a badge. */
     items: [
-      { kind: "Licence",   title: "Civil Engineer", badge: "Licensed Civil Engineer",
+      { kind: "Licence",    title: "Civil Engineer", badge: "Licensed Civil Engineer",
         issuer: "Professional Regulation Commission", year: "2021",
         icon: "building", rating: 86.6, verify: true },
-      { kind: "Licence",   title: "Master Plumber", badge: "Registered Master Plumber",
+      { kind: "Licence",    title: "Master Plumber", badge: "Registered Master Plumber",
         issuer: "Professional Regulation Commission", year: "2022",
         icon: "plumbing", rating: 78.2, verify: true },
-      { kind: "Education", title: "BS Civil Engineering", badge: "BS Civil Engineering",
+      { kind: "Membership", title: "NAMPAP", badge: "NAMPAP Member",
+        issuer: "National Master Plumbers Association of the Philippines", year: "Member",
+        icon: "membership", link: { url: "https://nampap.com/", label: "Visit nampap.com" } },
+      { kind: "Education",  title: "BS Civil Engineering", badge: "BS Civil Engineering",
         issuer: "Central Philippine University", year: "2020",
-        icon: "education" }
+        icon: "education", link: { url: "https://cpu.edu.ph/", label: "Visit cpu.edu.ph" } },
+      { kind: "Training",   title: "Trainings & Certifications", issuer: "ASEP, PICE, XStructures, MIDAS", year: "2020–2026",
+        gallery: true }
+    ],
+
+    /* Certificate images (made from the PDFs), newest first. Folder: assets/img/certificates/ */
+    certificates: [
+      { file: "cert-01.webp", title: "From Hazards to Design Loads", org: "ASEP Webinar Series W03", date: "Oct 2026" },
+      { file: "cert-02.webp", title: "Structural Dynamics: Wind and Earthquake Excitation", org: "ASEP Webinar Series W02", date: "Sep 2026" },
+      { file: "cert-03.webp", title: "Python and Agentic Coding for Structural Engineering", org: "ASEP Webinar Series W01", date: "Aug 2026" },
+      { file: "cert-04.webp", title: "DMPR Volunteer Responder", org: "ASEP", date: "Jul 2026" },
+      { file: "cert-05.webp", title: "Disaster Mitigation, Preparedness and Response Training", org: "ASEP", date: "Jul 2026" },
+      { file: "cert-06.webp", title: "PICE Midyear National Convention", org: "PICE", date: "May 2026" },
+      { file: "cert-07.webp", title: "AI-Assisted Python Programming for Engineers", org: "XStructures", date: "Apr 2026" },
+      { file: "cert-08.webp", title: "Design Winds: Interpreting Wind Speeds", org: "ASEP", date: "Apr 2026" },
+      { file: "cert-09.webp", title: "Structural Engineering Technical Talk", org: "ASEP", date: "Apr–May 2026" },
+      { file: "cert-10.webp", title: "Performance-Based Seismic Design", org: "ASEP", date: "Mar 2026" },
+      { file: "cert-11.webp", title: "PICE Midyear National Convention", org: "PICE", date: "Jun 2025" },
+      { file: "cert-12.webp", title: "22nd ASEP International Convention", org: "ASEP", date: "May 2025" },
+      { file: "cert-13.webp", title: "Design of Steel Special Moment Frames", org: "ASEP", date: "Apr 2025" },
+      { file: "cert-14.webp", title: "Seismic Assessment and Retrofitting with Seismic Isolation", org: "XStructures × DPWH", date: "Mar 2025" },
+      { file: "cert-15.webp", title: "IDEA StatiCa and SeismoBuild", org: "XStructures × DPWH", date: "Mar 2025" },
+      { file: "cert-16.webp", title: "IDEA StatiCa Connection Design", org: "XStructures × DPWH", date: "Mar 2025" },
+      { file: "cert-17.webp", title: "Bridge and Building Analysis and Design Using MIDAS", org: "MIDAS", date: "Mar 2025" },
+      { file: "cert-18.webp", title: "PICE 50th National Convention", org: "PICE", date: "Oct 2024" },
+      { file: "cert-19.webp", title: "RC Building Analysis and Design in ETABS", org: "XStructures", date: "Oct 2024" },
+      { file: "cert-20.webp", title: "Geo-Structural Design: Challenges, Solutions and Innovations", org: "ASEP", date: "Jun 2024" },
+      { file: "cert-21.webp", title: "Mid-Rise RC (5-Storey) Building Design", org: "XStructures", date: "Jan 2023" },
+      { file: "cert-22.webp", title: "Seismic Assessment and Retrofitting of RC Buildings", org: "XStructures", date: "Jan 2023" },
+      { file: "cert-23.webp", title: "PICE 48th National Convention", org: "PICE", date: "Nov 2022" },
+      { file: "cert-24.webp", title: "Technical Seminar on Reinforced Concrete Building Design", org: "ASEP", date: "Feb 2020" }
     ]
   },
 

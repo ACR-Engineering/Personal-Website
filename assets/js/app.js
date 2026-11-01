@@ -236,7 +236,7 @@
           ${a.link ? `<div class="link-row"><a href="${esc(a.link)}" target="_blank" rel="noopener">Visit ${icon("arrow")}</a></div>` : ""}
         </article>`).join("")}</div>`,
 
-    credentials: () => boardHead("award", "Credentials", "Licences and education. Hover a row to see its details.") +
+    credentials: () => boardHead("award", "Credentials", "Licences, membership, education and trainings. Hover a row to see its details.") +
       `<div class="board-body split">
         <div class="card"><div class="timeline" id="credList">${S.credentials.items.map((c, i) => `
           <div class="tl${i ? "" : " active"}" data-i="${i}" tabindex="0"><span class="kind">${esc(c.kind)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)}</p></div><span class="yr">${esc(c.year)}</span></div>`).join("")}</div></div>
@@ -312,10 +312,52 @@
         </div>` : "";
     const verify = c.verify && S.credentials.verifyUrl
       ? `<a class="btn verify" href="${esc(S.credentials.verifyUrl)}" target="_blank" rel="noopener">${icon("check")}Verify my licence on PRC</a>` : "";
+    const link = c.link
+      ? `<a class="btn verify" href="${esc(c.link.url)}" target="_blank" rel="noopener">${icon("globe")}${esc(c.link.label)}</a>` : "";
+    if (c.gallery) return certGallery();
     return `${badgeArt(c.icon)}
       <span class="chip badge-chip">${icon("check")}${esc(c.badge || c.title)}</span>
       <div class="cred-info"><span class="eyebrow">${esc(c.kind)} · ${esc(c.year)}</span><p>${esc(c.issuer)}</p></div>
-      ${rating}${verify}`;
+      ${rating}${verify}${link}`;
+  }
+
+  // Certificate slideshow: slides one by one, title below; pauses while the pointer is on it
+  const CERT_DIR = "assets/img/certificates/";
+  let galleryTimer = null;
+  function certGallery() {
+    const list = S.credentials.certificates || [];
+    return `<div class="cert-gallery" id="certGallery">
+        <div class="cert-stage">
+          <div class="cert-track">${list.map((c) => `<figure class="cert-slide"><img data-src="${CERT_DIR}${esc(c.file)}" alt="${esc(c.title)} certificate"></figure>`).join("")}</div>
+          <button class="cert-nav prev" aria-label="Previous certificate">${icon("arrow")}</button>
+          <button class="cert-nav next" aria-label="Next certificate">${icon("arrow")}</button>
+        </div>
+        <div class="cert-cap"><b></b><span class="meta"></span><span class="count"></span></div>
+        <div class="cert-progress"><i></i></div>
+      </div>`;
+  }
+  function startGallery() {
+    clearInterval(galleryTimer);
+    const g = $("#certGallery");
+    if (!g) return;
+    const list = S.credentials.certificates || [], imgs = g.querySelectorAll("img"), track = g.querySelector(".cert-track");
+    let i = 0, paused = false;
+    const go = (n) => {
+      i = (n + list.length) % list.length;
+      [i, i + 1, i + 2].forEach((k) => { const im = imgs[k % list.length]; if (im && !im.src) im.src = im.dataset.src; });
+      track.style.transform = `translateX(${-100 * i}%)`;
+      g.querySelector(".cert-cap b").textContent = list[i].title;
+      g.querySelector(".cert-cap .meta").textContent = `${list[i].org} · ${list[i].date}`;
+      g.querySelector(".cert-cap .count").textContent = `${i + 1} / ${list.length}`;
+      g.querySelector(".cert-progress i").style.width = `${((i + 1) / list.length) * 100}%`;
+    };
+    go(0);
+    galleryTimer = setInterval(() => { if (!paused) go(i + 1); }, 2800);
+    g.addEventListener("mouseenter", () => (paused = true));
+    g.addEventListener("mouseleave", () => (paused = false));
+    g.querySelector(".prev").addEventListener("click", () => go(i - 1));
+    g.querySelector(".next").addEventListener("click", () => go(i + 1));
+    g.querySelector(".cert-track").addEventListener("click", () => window.open(imgs[i].src, "_blank", "noopener"));
   }
   function bindCredentials() {
     const list = $("#credList"), panel = $("#credDetail");
@@ -323,8 +365,12 @@
     const show = (row) => {
       if (!row || row.classList.contains("active")) return;
       list.querySelectorAll(".tl").forEach((r) => r.classList.toggle("active", r === row));
-      panel.innerHTML = credDetail(S.credentials.items[+row.dataset.i]);
+      const item = S.credentials.items[+row.dataset.i];
+      clearInterval(galleryTimer);
+      panel.innerHTML = credDetail(item);
+      panel.classList.toggle("has-gallery", !!item.gallery);
       panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+      if (item.gallery) startGallery();
     };
     ["mouseover", "focusin", "click"].forEach((ev) => list.addEventListener(ev, (e) => show(e.target.closest(".tl"))));
   }
@@ -334,6 +380,7 @@
     // pipe with a gate valve, spout and a drop
     plumbing: '<path d="M0 10v10M0 15h22a7 7 0 0 1 7 7v3"/><path d="M12 15V7M7 7h10"/><path d="M29 29c-2.4 3.2-3.6 5-3.6 6.6a3.6 3.6 0 0 0 7.2 0c0-1.6-1.2-3.4-3.6-6.6Z"/>',
     // graduation cap
+    membership: '<path d="M8 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M22 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path d="M2 33c0-6 5-10 11-10s11 4 11 10M20 25c2-1.4 5-2 9-2 6 0 10 4 10 10"/>',
     education: '<path d="M0 14 20 6l20 8-20 8Z"/><path d="M8 18v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M38 15v11"/>'
   };
   function badgeArt(glyph = "building") {
@@ -382,6 +429,7 @@
   function route() {
     const r = location.hash.replace(/^#\/?/, "");
     const key = r in pages ? r : "";
+    clearInterval(galleryTimer);
     const view = $("#view");
     view.classList.remove("enter");
     view.innerHTML = pages[key]();

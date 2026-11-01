@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-11-01 · v0.6.1
+### Changed
+- Privacy: the PRC licence numbers, signatures and QR codes on all 24 certificate images are blurred. Each area is pixelated and then softened, so it can't be sharpened back.
+- Where a signature crosses the signatory's printed name, a small part of the name is blurred too.
+- The conversion and blur scripts are kept in `tools/`:
+  - `convert.py`: PDF to WebP
+  - `redact.py` and `boxes.json`: blur areas as percentages of each image
+  - Rerun them when certificates are added.
+- The v0.6.0 commit was folded into this one before any push, so the unblurred images never enter the Git history.
+### Verified
+- Every certificate was reviewed visually after blurring, with no licence number, signature or QR code left readable. The smoke test passes.
+
+## 2026-11-01 · v0.6.0
+### Added
+- **Trainings & Certifications** row on the Credentials page. Hovering it turns the right panel into a slideshow of 24 training certificates, newest first:
+  - Each slide shows the title and the organiser and date below it, with a counter and progress bar.
+  - It slides every 2.8 s and pauses while the pointer is on it.
+  - Previous/next arrows appear on hover, and clicking a certificate opens it full size.
+- Certificate images live in `assets/img/certificates/`. They were made from the PDFs in `Desktop\Certificates`: 24 WebP files, longest side 1600 px, about 3.4 MB in total. Images load only when they're about to show.
+- **Membership** row for NAMPAP (National Master Plumbers Association of the Philippines), with a people badge icon and a "Visit nampap.com" button.
+- A "Visit cpu.edu.ph" button on the Education panel.
+- The smoke test checks that every certificate image in config.js exists.
+### Notes
+- Two certificates were stored sideways in their PDFs (ASEP RC SMRF seminar, Feb 2020, and ASEP Performance-Based Seismic Design, Mar 2026) and were rotated upright.
+- One duplicate PDF (`ETABS CERT 2024-E2-W13-001.pdf`, identical to the Oct 2024 XStructures ETABS certificate) was skipped.
+### Verified
+- Hovered every row. The slideshow advances and shows the right titles, and the NAMPAP and Education buttons appear. No console errors, and the smoke test passes.
+
 ## 2026-11-01 · v0.5.0
 ### Added
 - Credentials page is interactive. Hovering, focusing or tapping a row on the left swaps the right panel to that credential, with a short animation.
