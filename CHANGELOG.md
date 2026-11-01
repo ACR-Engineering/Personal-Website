@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-01 · v0.8.0
+### Changed
+- **About** subtitle: "Civil/Structural Engineer · Master Plumber · Iloilo City, Philippines". The browser tab title now reads "… · Civil/Structural Engineer · Iloilo City".
+- **By the numbers:** 4+ years in practice, 80+ structures designed, 10+ engineering apps & spreadsheets built, and a 6-Storey highest building designed (this replaces "Design codes in daily use").
+- **About text** rewritten for search: licences, ACR Engineering, Iloilo City, Panay, Negros Island, CPU, board exam years, services and design codes. The two placeholder paragraphs are gone.
+- About paragraphs scale slightly with window height so the longer text fits.
+### Added
+- SEO: a new page description and Open Graph tags, an author tag, and schema.org **Person** structured data (name, titles, ACR Engineering, CPU, Iloilo City, areas served, links).
+### Verified
+- 1214 × 690 and 1440 × 900: the About card fits. The smoke test passes.
+
 ## 2026-11-01 · v0.7.1
 ### Fixed
 - Home Projects card: the photo preview was squeezed to a sliver on mid-size windows, because the long project titles in the list set the column width. The columns are now fixed shares, so the preview gets its full width.

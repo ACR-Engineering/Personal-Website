@@ -4,13 +4,13 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.7.1",
+  version: "0.8.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
     handle: "",                      // optional, e.g. "@yourname"; empty hides it
     verified: true,
-    role: "Structural Engineer · Founder",
+    role: "Civil/Structural Engineer · Master Plumber",
     location: "Iloilo City, Philippines",
     photo: "",                       // e.g. "assets/img/profile.jpg"; empty shows initials
     email: "hello@example.com",      // [your public email]
@@ -39,10 +39,10 @@ window.SITE = {
   ],
 
   stats: [
-    { value: 5,  suffix: "+", label: "Years in practice" },        // [edit]
-    { value: 50, suffix: "+", label: "Structures designed" },      // [edit]
-    { value: 3,  suffix: "",  label: "Engineering apps built" },
-    { value: 4,  suffix: "",  label: "Design codes in daily use" }
+    { value: 4,  suffix: "+",       label: "Years in practice" },
+    { value: 80, suffix: "+",       label: "Structures designed" },
+    { value: 10, suffix: "+",       label: "Engineering apps & spreadsheets built" },
+    { value: 6,  suffix: " Storey", label: "Highest building designed" }
   ],
 
   /* From the ACR Engineering website (acrengineeringph.com/#projects). No client names.
@@ -169,10 +169,11 @@ window.SITE = {
   ],
 
   about: {
-    intro: "I'm a structural engineer who runs my own practice and builds software on the side. I care about structures that are safe, economical and buildable, and about calculations anyone can follow line by line.",
+    /* Written for search: name, licences, firm, services and places people search for. */
+    intro: "I'm a licensed Civil Engineer and Registered Master Plumber, and the Principal Structural Engineer and owner of ACR Engineering in Iloilo City, Philippines. I design residential, commercial, institutional and government buildings across Iloilo, Panay, Negros Island and the rest of the Philippines.",
     paragraphs: [
-      "[Paragraph about your background: where you studied, how you started, the kind of projects you take on.]",
-      "[Paragraph about what drives you: code-compliant design, clear documentation and tools that remove repetitive work.]"
+      "A BS Civil Engineering graduate of Central Philippine University, I passed the Civil Engineer board exam in 2021 and the Master Plumber board exam in 2022. Since then I have designed more than 80 structures, up to six storeys, in reinforced concrete and structural steel.",
+      "My services cover structural analysis and design to NSCP 2015, ACI 318, AISC 360 and ASCE 7, plumbing design, building inspection and structural assessment, structural BIM modelling and construction management. I also build engineering software and spreadsheets that automate design checks and calculation reports."
     ],
     process: [
       { step: "Understand", text: "Site, architecture, soil and budget first." },

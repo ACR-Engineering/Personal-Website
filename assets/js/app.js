@@ -116,7 +116,7 @@
   const initials = (nameWords[0][0] + (nameWords.length > 1 ? nameWords[nameWords.length - 1][0] : "")).toUpperCase();
 
   function renderSidebar() {
-    document.title = `${S.profile.name} · ${S.profile.role.split("·")[0].trim()}`;
+    document.title = `${S.profile.name} · ${S.profile.role.split("·")[0].trim()} · ${S.profile.location.split(",")[0]}`;
     $("#avatar").innerHTML = S.profile.photo
       ? `<img src="${esc(S.profile.photo)}" alt="${esc(S.profile.name)}">`
       : `<svg class="avatar-grid" viewBox="0 0 100 100" stroke="#fff" stroke-width=".6" fill="none"><path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100"/><path d="M0 100 100 0" stroke-dasharray="3 3"/></svg><span class="initials">${esc(initials)}</span>`;
