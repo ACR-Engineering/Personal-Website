@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-01 · v0.4.2
+### Changed
+- The name stays on one line in the sidebar. The font shrinks automatically until the full name fits (about 14 px for the current name), and the verified badge scales with it.
+- Removed the "@kylechua" handle. Setting `handle` in config.js brings it back.
+### Verified
+- The name fits in the sidebar width (227 px), and the handle is hidden. No console errors, and the smoke test passes.
+
 ## 2026-11-01 · v0.4.1
 ### Changed
 - The name is now "Engr. Arvin Kyle C. Roullo, RMP" in the sidebar, the page title and the link-preview title.

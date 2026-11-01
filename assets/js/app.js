@@ -121,7 +121,8 @@
       ? `<img src="${esc(S.profile.photo)}" alt="${esc(S.profile.name)}">`
       : `<svg class="avatar-grid" viewBox="0 0 100 100" stroke="#fff" stroke-width=".6" fill="none"><path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100"/><path d="M0 100 100 0" stroke-dasharray="3 3"/></svg><span class="initials">${esc(initials)}</span>`;
     $("#profileName").innerHTML = esc(S.profile.name) + (S.profile.verified ? verifiedIcon : "");
-    $("#profileHandle").textContent = S.profile.handle;
+    $("#profileHandle").textContent = S.profile.handle || "";
+    $("#profileHandle").hidden = !S.profile.handle;
     $("#topbarName").textContent = S.profile.name;
     $("#socials").innerHTML =
       Object.entries(S.profile.socials)
@@ -393,7 +394,17 @@
   $("#menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
   $("#scrim").addEventListener("click", () => document.body.classList.remove("menu-open"));
 
+  // Shrink the name's font until it fits on one line in the sidebar
+  function fitName() {
+    const el = $("#profileName"), box = el.parentElement;
+    let size = 17;
+    el.style.fontSize = size + "px";
+    while (el.scrollWidth > box.clientWidth && size > 11) el.style.fontSize = (size -= 0.5) + "px";
+  }
+
   renderSidebar();
+  fitName();
+  if (document.fonts) document.fonts.ready.then(fitName);
   renderHeader();
   syncThemeUI();
   syncBgUI();

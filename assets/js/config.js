@@ -4,11 +4,11 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.4.1",
+  version: "0.4.2",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
-    handle: "@kylechua",
+    handle: "",                      // optional, e.g. "@yourname"; empty hides it
     verified: true,
     role: "Structural Engineer · Founder",
     location: "Iloilo City, Philippines",
