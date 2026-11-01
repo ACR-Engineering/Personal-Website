@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.10.2",
+  version: "0.10.3",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -193,14 +193,13 @@ window.SITE = {
   ],
 
   about: {
-    /* Written for search: name, licences, firm, services and places people search for. */
-    intro: "I'm a licensed Civil Engineer, Registered Master Plumber, and the Principal Structural Engineer and owner of ACR Engineering in Iloilo City, Philippines. I have design experience in residential, commercial, institutional and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines.",
-    /* Shown as a highlighted callout under the intro */
-    highlight: {
-      label: "Where I started",
-      text: "I began my career as a contractual engineer in government service, where my work covered cost estimating, condition inspection of bridges, and the design of public buildings and evacuation centers."
-    },
-    paragraphs: [],
+    /* Written for search: name, licences, firm, building types and places people search for.
+       label = small heading above the text; intro = first (bold) paragraph; paragraphs = the rest. */
+    label: "Where I started",
+    intro: "I'm a licensed Civil Engineer and Registered Master Plumber. I began my career as a contractual engineer in government service, where my work covered cost estimating, condition inspection of bridges, and the design of public buildings and evacuation centers. I then moved into private design and consultancy, and I'm now the Owner and Principal Structural Engineer of ACR Engineering in Iloilo City, Philippines. I have designed residential, commercial, educational and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines.",
+    paragraphs: [
+      "I have long moved past 2D drafting. My work is built on 3D Building Information Modeling (BIM) and structural design, and I have started integrating agentic super intelligence into my workflow to give clients better value."
+    ],
     process: [
       { step: "Understand", text: "Site, architecture, soil and budget first." },
       { step: "Model",      text: "Loads and a clean analytical model." },

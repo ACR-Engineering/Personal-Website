@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-01 · v0.10.3
+### Changed
+- **About now reads as a story, in the user's words.** It opens with a small "Where I started" label, followed by one bold paragraph covering:
+  - the licences
+  - the career start as a contractual engineer in government service (cost estimating, bridge condition inspection, public buildings and evacuation centers)
+  - the move into private design and consultancy
+  - Owner and Principal Structural Engineer of ACR Engineering
+  - structures designed across Iloilo, Panay, Negros Island and the Philippines
+- A second paragraph covers the move from 2D drafting to 3D BIM and structural design, and the use of agentic super intelligence in the workflow.
+- The separate highlight callout is removed: the label is now `about.label` in `config.js`.
+### Verified
+- 1214 × 690 and 1440 × 900: the About card fits. The smoke test passes.
+
 ## 2026-11-01 · v0.10.2
 ### Removed
 - About: the two paragraphs under the "Where I started" callout (CPU and board exams, design codes and software).
