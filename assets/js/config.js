@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.11.2",
+  version: "0.12.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -102,7 +102,8 @@ window.SITE = {
     badge: { title: "Civil Engineer · Master Plumber", issuer: "Licensed by PRC Philippines" },
     verifyUrl: "https://verification.prc.gov.ph/",   // PRC online licence verification
     /* Hovering a row on the Credentials page shows it in the right panel.
-       icon: "building" | "plumbing" | "membership" | "education"; rating = board exam rating in %;
+       icon: "building" | "plumbing" | "membership" | "education"; logo = an organisation seal shown instead of the icon;
+       rating = board exam rating in %;
        verify: true shows the PRC verification button; link adds a website button;
        gallery: true shows the certificate slideshow below instead of a badge. */
     items: [
@@ -114,10 +115,10 @@ window.SITE = {
         icon: "plumbing", rating: 78.2, verify: true },
       { kind: "Membership", title: "NAMPAP", badge: "NAMPAP Member",
         issuer: "National Master Plumbers Association of the Philippines", year: "Member",
-        icon: "membership", link: { url: "https://nampap.com/", label: "Visit nampap.com" } },
+        icon: "membership", logo: "assets/img/logos/nampap.png", link: { url: "https://nampap.com/", label: "Visit nampap.com" } },
       { kind: "Education",  title: "BS Civil Engineering", badge: "BS Civil Engineering",
         issuer: "Central Philippine University", year: "2020",
-        icon: "education", link: { url: "https://cpu.edu.ph/", label: "Visit cpu.edu.ph" } },
+        icon: "education", logo: "assets/img/logos/cpu.png", link: { url: "https://cpu.edu.ph/", label: "Visit cpu.edu.ph" } },
       { kind: "Training",   title: "Trainings & Certifications", issuer: "ASEP, PICE, XStructures, MIDAS", year: "2020–2026",
         gallery: true }
     ],

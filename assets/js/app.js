@@ -360,7 +360,7 @@
     const link = c.link
       ? `<a class="btn verify" href="${esc(c.link.url)}" target="_blank" rel="noopener">${icon("globe")}${esc(c.link.label)}</a>` : "";
     if (c.gallery) return certGallery();
-    return `${badgeArt(c.icon)}
+    return `${badgeArt(c.icon, c.logo)}
       <span class="chip badge-chip">${icon("check")}${esc(c.badge || c.title)}</span>
       <div class="cred-info"><span class="eyebrow">${esc(c.kind)} · ${esc(c.year)}</span><p>${esc(c.issuer)}</p></div>
       ${rating}${verify}${link}`;
@@ -429,19 +429,23 @@
     membership: '<path d="M8 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M22 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path d="M2 33c0-6 5-10 11-10s11 4 11 10M20 25c2-1.4 5-2 9-2 6 0 10 4 10 10"/>',
     education: '<path d="M0 14 20 6l20 8-20 8Z"/><path d="M8 18v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M38 15v11"/>'
   };
-  function badgeArt(glyph = "building") {
+  // logo (optional): an organisation seal shown inside the ring instead of the line glyph
+  function badgeArt(glyph = "building", logo = "") {
     const ticks = Array.from({ length: 36 }, (_, i) => {
       const a = (i * 10 * Math.PI) / 180, r1 = 58, r2 = i % 3 ? 61 : 64;
       return `M${(66 + r1 * Math.cos(a)).toFixed(1)} ${(66 + r1 * Math.sin(a)).toFixed(1)}L${(66 + r2 * Math.cos(a)).toFixed(1)} ${(66 + r2 * Math.sin(a)).toFixed(1)}`;
     }).join("");
     return `<div class="badge"><svg viewBox="0 0 132 132">
       <g class="ring"><path d="${ticks}" stroke="var(--muted)" stroke-width="1.2"/></g>
-      <circle cx="66" cy="66" r="50" fill="var(--card-solid)" stroke="var(--line)" stroke-width="6"/>
-      <circle cx="66" cy="66" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4"/>
+      ${logo ? '<path d="M50 92l-6 18 10-4 6 8 6-18M82 92l6 18-10-4-6 8-6-18" fill="var(--accent)" opacity=".85"/>' : ""}
+      <circle cx="66" cy="66" r="50" fill="${logo ? "#fff" : "var(--card-solid)"}" stroke="var(--line)" stroke-width="6"/>
+      ${logo
+        ? `<image href="${esc(logo)}" x="22" y="22" width="88" height="88" preserveAspectRatio="xMidYMid meet"/>`
+        : `<circle cx="66" cy="66" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 4"/>
       <g transform="translate(46 44)" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
         ${BADGE_GLYPHS[glyph] || BADGE_GLYPHS.building}
       </g>
-      <path d="M50 92l-6 18 10-4 6 8 6-18M82 92l6 18-10-4-6 8-6-18" fill="var(--accent)" opacity=".85"/>
+      <path d="M50 92l-6 18 10-4 6 8 6-18M82 92l6 18-10-4-6 8-6-18" fill="var(--accent)" opacity=".85"/>`}
     </svg></div>`;
   }
 

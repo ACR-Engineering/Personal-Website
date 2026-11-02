@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-02 · v0.12.0
+### Added
+- **Organisation seals** in the Credentials badge, replacing the line icons:
+  - NAMPAP's seal, `assets/img/logos/nampap.png` (512 px, from nampap.com)
+  - Central Philippine University's 2026 seal, `assets/img/logos/cpu.png` (150 px, from cpu.edu.ph)
+  - Both were downloaded with the user's approval. The seal sits on a white disc inside the tick ring.
+- `logo` option on credential items in `config.js`. Without it, the badge shows the line icon as before.
+- The smoke test checks that every `logo` file exists.
+### Verified
+- 1214 × 690: the NAMPAP and Education panels show their seals, and the licence badges are unchanged. The smoke test passes.
+
 ## 2026-11-02 · v0.11.2
 ### Changed
 - Credentials panel for **NAMPAP** and **BS Civil Engineering**: the link button now sits just under the text, and the group is centered in the card, instead of the button being pinned to the bottom with a big gap. Licence panels (with a board rating) keep their layout.
