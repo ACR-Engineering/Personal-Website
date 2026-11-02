@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.10.4",
+  version: "0.10.5",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -196,9 +196,9 @@ window.SITE = {
     /* Written for search: name, licences, firm, building types and places people search for.
        label = small heading above the text; intro = first (bold) paragraph; paragraphs = the rest. */
     label: "Where I started",
-    intro: "I'm a licensed Civil Engineer and Registered Master Plumber. I began my career as a contractual engineer in government service, where my work covered cost estimating, condition inspection of bridges, and the design of public buildings and evacuation centers. I then moved into private design and consultancy, and I'm now the Owner and Principal Structural Engineer of ACR Engineering in Iloilo City, Philippines. I have designed residential, commercial, educational and government structures across Iloilo, Panay, Negros Island and the rest of the Philippines.",
+    intro: "I am a licensed Civil Engineer and Registered Master Plumber. I began my career as a Government Contractual Engineer, working on cost estimates, bridge condition inspections, and the design of public buildings and evacuation centers. I then moved into private design and consultancy. Today I am the Owner and Principal Structural Engineer of ACR Engineering in Iloilo City, designing residential, commercial, educational and government structures across Panay, Negros and the wider Philippines.",
     paragraphs: [
-      "I have long moved past 2D drafting. My work is built on 3D Building Information Modeling (BIM) and structural design, and I have started integrating agentic super intelligence into my workflow to give clients better value."
+      "Through a network of associates, ACR Engineering delivers the full design package: architectural, structural, plumbing, electrical and mechanical. We also provide cost estimating, material quantity take-off, structural retrofitting, and agent-based evacuation simulation for public and high-occupancy buildings. My own work covers analysis and member design, reinforced concrete and steel detailing, and plumbing and sanitary systems, all built on 3D Building Information Modeling (BIM) rather than 2D drafting. Every drawing in this portfolio comes from a project I designed and documented. I am now bringing agentic AI tools into the workflow to deliver faster and with more care for every client."
     ],
     process: [],                     // optional step cards along the bottom, e.g. { step: "Model", text: "..." }; empty hides them
     codes: []                        // optional chips under the numbers; empty hides them

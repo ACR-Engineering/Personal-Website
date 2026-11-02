@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-02 · v0.10.5
+### Changed
+- **About text replaced with the user's new version**, in two paragraphs. Punctuation lost in the paste was restored, and "3 D", "2 D" and the stray "(" were cleaned up.
+  1. Licences, the start as a Government Contractual Engineer, the move into private practice, and ACR Engineering across Panay, Negros and the Philippines.
+  2. The full design package through a network of associates; cost estimating, take-off, retrofitting and evacuation simulation; the user's own scope, built on 3D BIM; and agentic AI tools.
+- The About text column is wider (1.9 : 1) so the longer text fits.
+### Verified
+- 1214 × 690 and 1440 × 900: the About card fits. The smoke test passes.
+
 ## 2026-11-01 · v0.10.4
 ### Removed
 - About: the Understand / Model / Design / Document strip along the bottom. The text and By the numbers cards now fill the full height. `about.process` can stay empty, and the strip then hides.
