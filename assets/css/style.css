@@ -472,6 +472,9 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 .btn.verify { margin-top: auto; background: var(--accent); color: #fff; }
 .btn.verify .icon { color: #fff; }
 .btn.verify + .btn.verify { margin-top: 0; }
+/* Membership / education (no rating): keep the button under the text and center the group */
+.badge-card:not(.has-gallery):not(:has(.rating)) { justify-content: center; }
+.badge-card:not(:has(.rating)) .btn.verify { margin-top: clamp(6px, 1.4vh, 12px); }
 
 /* Certificate slideshow (Trainings & Certifications row) */
 .badge-card.has-gallery { padding: clamp(10px, 1.6vh, 14px); }

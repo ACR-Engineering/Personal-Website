@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-02 · v0.11.2
+### Changed
+- Credentials panel for **NAMPAP** and **BS Civil Engineering**: the link button now sits just under the text, and the group is centered in the card, instead of the button being pinned to the bottom with a big gap. Licence panels (with a board rating) keep their layout.
+### Verified
+- 1214 × 690: NAMPAP and Education panels are compact and centered. The smoke test passes.
+
 ## 2026-11-02 · v0.11.1
 ### Changed
 - Sidebar social links:
