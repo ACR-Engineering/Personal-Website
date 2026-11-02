@@ -41,6 +41,10 @@ for f in certs:
     check((ROOT / "assets/img/certificates" / f).is_file(), f"certificate image exists: {f}")
 
 app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
+pages = int(re.search(r"pages:\s*(\d+)", config.split("portfolio: {")[1]).group(1))
+for n in range(1, pages + 1):
+    check((ROOT / f"assets/img/portfolio/page-{n:02d}.webp").is_file(), f"portfolio page {n} image exists")
+
 for route in ["projects", "services", "software", "credentials", "portfolio", "about", "contact"]:
     check(f'["{route}"' in app and re.search(rf"\b{route}:", app) is not None, f"route #{route} defined and in nav")
 

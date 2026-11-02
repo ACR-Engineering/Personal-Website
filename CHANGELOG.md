@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-02 · v0.11.0
+### Changed
+- **Design Portfolio is now a flip book** of the user's A3 portfolio PDF ("Engineering Portfolio v3", 30 pages), replacing the 6 placeholder cards.
+  - It reads as spreads, as the PDF was designed: the cover (centered, like a closed book), pages 2–3, 4–5 … 28–29, then the back cover.
+  - Pages turn with a 3D page-turn animation over the spine.
+  - **Ways to turn:** click the right page for next and the left page for back, use the arrow buttons or the ← → keys, or swipe on touch screens.
+  - The bar shows "Pages 2–3 of 30", a progress line and a **full-screen** button for reading the drawings.
+  - On phones it shows one page at a time.
+- The Home tile shows the cover and page 2 as a small open book, with "30 pages".
+### Added
+- `assets/img/portfolio/page-01…30.webp` (1600 px wide, about 2.3 MB in total), made from the PDF with PyMuPDF. Every page was checked visually, including high-res crops of the full plans: there are no client names, title blocks, seals, signatures, licence numbers or QR codes.
+- The smoke test checks that every portfolio page image exists.
+### Verified
+- 1214 × 690 (spreads), phone 375 × 812 (single page): forward and back turns, the arrow keys, the back cover (Next disabled) and the Home tile all work. The smoke test passes.
+
 ## 2026-11-02 · v0.10.6
 ### Changed
 - **Search description** (shown under the title on Google, and in Facebook, Messenger and LinkedIn link previews) cut to 160 characters so Google shows it in full. It now matches the new About text: Civil Engineer, Master Plumber, Principal Structural Engineer of ACR Engineering, Iloilo City, 3D BIM, Panay and Negros.

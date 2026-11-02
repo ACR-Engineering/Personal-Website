@@ -25,6 +25,9 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     arrow: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    left: '<path d="m15 5-7 7 7 7"/>',
+    right: '<path d="m9 5 7 7-7 7"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>',
@@ -203,8 +206,8 @@
           </a>
 
           <a class="card span-4" href="#/portfolio">${arrow}
-            ${cardHead("gallery", "Design Portfolio", "Models, plans and details from my design work.")}
-            <div class="pf-mosaic">${S.portfolio.slice(0, 4).map((w) => `<div class="thumb">${projectVisual(w)}</div>`).join("")}</div>
+            ${cardHead("gallery", "Design Portfolio", `${esc(S.portfolio.edition)} · ${S.portfolio.pages} pages.`)}
+            <div class="pf-cover"><img src="${esc(pfPage(1))}" alt="${esc(S.portfolio.title)} cover" loading="lazy"><img src="${esc(pfPage(2))}" alt="" loading="lazy"></div>
           </a>
         </div>`;
     },
@@ -239,12 +242,20 @@
         <div class="card badge-card" id="credDetail">${credDetail(S.credentials.items[0])}</div>
       </div>`,
 
-    portfolio: () => boardHead("gallery", "Design Portfolio", "Samples of my design work: analysis models, structural plans, details and calculation reports.") +
-      `<div class="board-body grid-3 pf-grid">${S.portfolio.map((w, i) => `
-        <article class="card pf-card${w.image ? " has-img" : ""}" data-i="${i}"${w.image ? ' tabindex="0" role="button"' : ""}>
-          <div class="thumb">${projectVisual(w)}<span class="chip sm pf-cat">${esc(w.category)}</span></div>
-          <div class="pf-text"><h3>${esc(w.title)}</h3><p>${esc(w.note)}</p></div>
-        </article>`).join("")}</div>`,
+    portfolio: () => boardHead("gallery", "Design Portfolio", `${esc(S.portfolio.edition)}. Click a page, swipe, or use the arrow keys to turn.`) +
+      `<div class="board-body fb-wrap" id="fbWrap">
+        <div class="fb-stage" id="fbStage"><div class="book" id="book">
+          <div class="pg pg-l" id="pgL"></div><div class="pg pg-r" id="pgR"></div>
+          <div class="leaf" id="leaf"><div class="face front"></div><div class="face back"></div></div>
+        </div></div>
+        <div class="fb-bar">
+          <button class="icon-btn" id="fbPrev" aria-label="Previous page">${icon("left")}</button>
+          <span class="fb-label" id="fbLabel"></span>
+          <button class="icon-btn" id="fbNext" aria-label="Next page">${icon("right")}</button>
+          <div class="fb-progress"><span id="fbProg"></span></div>
+          <button class="icon-btn" id="fbFull" aria-label="Full screen">${icon("expand")}</button>
+        </div>
+      </div>`,
 
     about: () => boardHead("user", "About", `${esc(S.profile.role)} · ${esc(S.profile.location)}`) +
       `<div class="board-body about-layout">
@@ -372,6 +383,7 @@
   }
   function startGallery() {
     clearInterval(galleryTimer);
+    if (fbCleanup) { fbCleanup(); fbCleanup = null; }
     const g = $("#certGallery");
     if (!g) return;
     const list = S.credentials.certificates || [], imgs = g.querySelectorAll("img"), track = g.querySelector(".cert-track");
@@ -459,13 +471,100 @@
     });
   }
 
-  /* ---------- Design Portfolio: open a work image full size ---------- */
-  function bindPortfolio() {
-    document.querySelectorAll(".pf-card.has-img").forEach((c) => {
-      const open = () => window.open(S.portfolio[+c.dataset.i].image, "_blank", "noopener");
-      c.addEventListener("click", open);
-      c.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+  /* ---------- Design Portfolio: flip book ---------- */
+  const pfPage = (n) => `${S.portfolio.folder}page-${String(n).padStart(2, "0")}.webp`;
+  let fbCleanup = null;
+
+  function bindFlipbook() {
+    const N = S.portfolio.pages;
+    const wrap = $("#fbWrap"), stage = $("#fbStage"), book = $("#book");
+    const pgL = $("#pgL"), pgR = $("#pgR"), leaf = $("#leaf");
+    const front = leaf.querySelector(".front"), back = leaf.querySelector(".back");
+    const label = $("#fbLabel"), prog = $("#fbProg"), prevB = $("#fbPrev"), nextB = $("#fbNext");
+    let single = false, spread = 0, busy = false;
+
+    // Spreads: [null, 1], [2, 3] … [N, null] on wide screens; one page each on narrow ones
+    const spreads = () => {
+      if (single) return Array.from({ length: N }, (_, i) => [null, i + 1]);
+      const s = [[null, 1]];
+      for (let n = 2; n <= N; n += 2) s.push([n, n + 1 <= N ? n + 1 : null]);
+      return s;
+    };
+    let list = spreads();
+    const img = (n) => (n ? `<img src="${pfPage(n)}" alt="Portfolio page ${n}" draggable="false">` : "");
+    const fill = (el, n) => { el.innerHTML = img(n); el.classList.toggle("empty", !n); };
+    const preload = (i) => [i - 1, i + 1].forEach((k) => list[k] && list[k].forEach((n) => n && (new Image().src = pfPage(n))));
+
+    function show(i) {
+      const [l, r] = list[i];
+      fill(pgL, l); fill(pgR, r);
+      // Center the cover and back cover when only one side has a page
+      book.style.transform = single || (l && r) ? "" : `translateX(${l ? "25%" : "-25%"})`;
+      label.textContent = single ? `Page ${r} of ${N}` : !l ? "Cover" : !r ? "Back cover" : `Pages ${l}–${r} of ${N}`;
+      prog.style.width = `${((i + 1) / list.length) * 100}%`;
+      prevB.disabled = i === 0; nextB.disabled = i === list.length - 1;
+      preload(i);
+    }
+
+    function size() {
+      // On phones the page scrolls, so the stage takes its height from the book instead of the board
+      const flow = matchMedia("(max-width: 900px)").matches;
+      const w = stage.clientWidth, h = flow ? Infinity : stage.clientHeight, a = 1600 / 1131;
+      const nowSingle = w < 640;
+      if (nowSingle !== single) {
+        const firstPage = list[spread].find(Boolean);
+        single = nowSingle; list = spreads();
+        spread = single ? firstPage - 1 : Math.floor(firstPage / 2);
+        book.classList.toggle("single", single);
+      }
+      const pw = Math.floor(Math.min(single ? w : w / 2, h * a));
+      book.style.setProperty("--pw", pw + "px");
+      book.style.setProperty("--ph", Math.floor(pw / a) + "px");
+      stage.style.height = flow ? Math.floor(pw / a) + 24 + "px" : "";
+      show(spread);
+    }
+
+    function turn(dir) {
+      const to = spread + dir;
+      if (busy || to < 0 || to >= list.length) return;
+      busy = true;
+      const [l0, r0] = list[spread], [l1, r1] = list[to];
+      if (single) {
+        // One page: the current page lifts away to the left, the next one waits underneath
+        fill(front, dir > 0 ? r0 : r1); back.innerHTML = "";
+        fill(pgR, dir > 0 ? r1 : r0);
+      } else if (dir > 0) {
+        fill(front, r0); fill(back, l1); fill(pgR, r1);
+      } else {
+        fill(front, r1); fill(back, l0); fill(pgL, l1);
+      }
+      leaf.className = `leaf on ${dir > 0 ? "fwd" : "rev"}`;
+      if (!single) book.style.transform = l1 && r1 ? "" : `translateX(${l1 ? "25%" : "-25%"})`;
+      void leaf.offsetWidth;
+      leaf.classList.add("go");
+      setTimeout(() => { leaf.className = "leaf"; spread = to; show(to); busy = false; }, 720);
+    }
+
+    prevB.addEventListener("click", () => turn(-1));
+    nextB.addEventListener("click", () => turn(1));
+    pgR.addEventListener("click", () => turn(1));
+    pgL.addEventListener("click", () => turn(-1));
+    $("#fbFull").addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : wrap.requestFullscreen?.()));
+    const onKey = (e) => {
+      if (e.target.closest?.("input, textarea, select")) return;
+      if (e.key === "ArrowRight") turn(1); else if (e.key === "ArrowLeft") turn(-1);
+    };
+    let x0 = null;
+    stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1);
     });
+    document.addEventListener("keydown", onKey);
+    const ro = new ResizeObserver(size);
+    ro.observe(stage);
+    fbCleanup = () => { document.removeEventListener("keydown", onKey); ro.disconnect(); };
   }
 
   /* ---------- Contact form: posts to Formspree without leaving the page ---------- */
@@ -507,7 +606,7 @@
     if (key === "about") countUp();
     if (key === "credentials") bindCredentials();
     if (key === "contact") bindInquiry();
-    if (key === "portfolio") bindPortfolio();
+    if (key === "portfolio") bindFlipbook();
     if (key === "projects") bindHoverList("#projList", "#projDetail", (i) => projDetail(S.projects[i]));
   }
 

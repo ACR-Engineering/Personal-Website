@@ -11,6 +11,9 @@ Everything you see comes from **`assets/js/config.js`**: name, photo, socials, h
 
 Public site: no client names, licence numbers or other IDs.
 
+## Design Portfolio (flip book)
+The Design Portfolio page shows the A3 portfolio PDF as a flip book. The pages are `assets/img/portfolio/page-01.webp` … `page-NN.webp`, rendered from the PDF at 1600 px wide. Set `portfolio.pages` in `config.js` to the page count. When the PDF changes, re-render the pages and check each one for client names, licence numbers, signatures and QR codes before committing.
+
 ## Contact form
 The inquiry form on the Contact page posts to Formspree (`contact.form.action` in `config.js`). It sends text only: the account is on the free plan, which refuses file attachments.
 

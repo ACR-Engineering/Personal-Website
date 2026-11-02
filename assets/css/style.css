@@ -395,9 +395,11 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 .svc-list .ic { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
 .svc-list .ic .icon { width: 12px; height: 12px; }
 
-/* Design Portfolio mini mosaic */
-.pf-mosaic { margin-top: 10px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 6px; }
-.pf-mosaic .thumb { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); min-height: 0; color: var(--blue); }
+/* Design Portfolio tile: the cover as a small open book */
+.pf-cover { margin-top: 10px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.pf-cover img { width: 50%; max-height: 100%; aspect-ratio: 1600 / 1131; object-fit: cover; box-shadow: 0 6px 18px rgba(15, 27, 45, 0.14); }
+.pf-cover img:first-child { border-radius: 6px 0 0 6px; }
+.pf-cover img:last-child { border-radius: 0 6px 6px 0; border-left: 1px solid rgba(15, 27, 45, 0.12); }
 
 /* ==========================================================================
    Inner pages (all inside the board)
@@ -490,14 +492,50 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 .cert-progress { height: 3px; border-radius: 3px; background: var(--chip); overflow: hidden; }
 .cert-progress i { display: block; height: 100%; background: var(--accent); transition: width 0.7s ease; }
 
-.pf-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.pf-card .thumb { position: relative; flex: 1; min-height: 0; border-bottom: 1px solid var(--line); color: var(--blue); }
-.pf-card .pf-cat { position: absolute; top: 10px; left: 10px; background: var(--card-solid); }
-.pf-text { padding: clamp(8px, 1.4vh, 14px) clamp(12px, 1.6vh, 16px); }
-.pf-text h3 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pf-text p { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pf-card.has-img { cursor: zoom-in; }
-.pf-card.has-img:hover { border-color: var(--accent); }
+/* Design Portfolio: flip book (CSS 3D page turn; sizes come from --pw / --ph set in app.js) */
+.fb-wrap { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.fb-stage { flex: 1; min-height: 0; display: grid; place-items: center; perspective: 2600px; overflow: hidden; }
+.book { position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); height: var(--ph); transition: transform 0.6s cubic-bezier(.4, 0, .2, 1); }
+.book.single { grid-template-columns: var(--pw); }
+.book.single .pg-l { display: none; }
+.pg { position: relative; width: var(--pw); height: var(--ph); background: #f4f2ee; overflow: hidden; cursor: pointer; }
+.pg.empty { background: transparent; cursor: default; }
+.pg img, .leaf img { width: 100%; height: 100%; display: block; user-select: none; }
+.pg-l:not(.empty) { border-radius: 6px 0 0 6px; box-shadow: -6px 10px 26px rgba(15, 27, 45, 0.16); }
+.pg-r:not(.empty) { border-radius: 0 6px 6px 0; box-shadow: 6px 10px 26px rgba(15, 27, 45, 0.16); }
+.book:not(.single) .pg-l:not(.empty)::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 40px; background: linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent); pointer-events: none; }
+.book:not(.single) .pg-r:not(.empty)::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40px; background: linear-gradient(to right, rgba(0, 0, 0, 0.12), transparent); pointer-events: none; }
+.book.single .pg-r:not(.empty) { border-radius: 6px; }
+.leaf { display: none; position: absolute; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.45, .05, .3, 1); z-index: 3; pointer-events: none; }
+.leaf.on { display: block; }
+.leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #f4f2ee; overflow: hidden; }
+.leaf .back { transform: rotateY(180deg); }
+.leaf .face::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
+/* Forward: the right page turns over the spine to the left */
+.leaf.fwd { left: var(--pw); transform-origin: left center; transform: rotateY(0deg); }
+.leaf.fwd.go { transform: rotateY(-180deg); }
+.leaf.fwd .front::after { background: linear-gradient(to left, rgba(0, 0, 0, 0.3), transparent 60%); }
+/* Back: the left page turns over the spine to the right */
+.leaf.rev { left: 0; transform-origin: right center; transform: rotateY(180deg); }
+.leaf.rev .front { transform: rotateY(180deg); }
+.leaf.rev .back { transform: rotateY(0deg); }
+.leaf.rev.go { transform: rotateY(0deg); }
+.leaf.rev .front::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent 60%); }
+.leaf.go .face::after { opacity: 1; }
+/* Single page (phones): the page lifts away to the left */
+.book.single .leaf { left: 0; transform-origin: left center; }
+.book.single .leaf.fwd { transform: rotateY(0deg); }
+.book.single .leaf.fwd.go { transform: rotateY(-100deg); opacity: 0; transition: transform 0.7s, opacity 0.7s ease-in; }
+.book.single .leaf.rev { transform: rotateY(-100deg); opacity: 0; }
+.book.single .leaf.rev .front { transform: none; }
+.book.single .leaf.rev.go { transform: rotateY(0deg); opacity: 1; transition: transform 0.7s, opacity 0.3s; }
+.fb-bar { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+.fb-bar .icon-btn:disabled { opacity: 0.35; cursor: default; }
+.fb-label { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 132px; text-align: center; }
+.fb-progress { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.fb-progress span { display: block; height: 100%; background: var(--accent); transition: width 0.4s; }
+.fb-wrap:fullscreen { background: var(--bg); padding: 24px; }
+@media (max-width: 900px) { .fb-stage { flex: none; } }
 
 /* About: text left, numbers right, optional process strip along the bottom */
 .about-layout { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; }
