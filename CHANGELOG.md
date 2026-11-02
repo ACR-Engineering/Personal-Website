@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-02 · v0.11.1
+### Changed
+- Sidebar social links:
+  - **Facebook:** facebook.com/akroullo
+  - **LinkedIn:** linkedin.com/in/arvin-kyle-roullo-37ab20193
+  - **GitHub removed.**
+  - The ACR website link stays.
+- Google profile data (`sameAs`) now lists Facebook, LinkedIn and the ACR website instead of GitHub, so Google can connect these profiles to the site.
+### Verified
+- The sidebar shows Facebook, LinkedIn and Website, each opening in a new tab. The structured data is valid, and the smoke test passes.
+
 ## 2026-11-02 · v0.11.0
 ### Changed
 - **Design Portfolio is now a flip book** of the user's A3 portfolio PDF ("Engineering Portfolio v3", 30 pages), replacing the 6 placeholder cards.

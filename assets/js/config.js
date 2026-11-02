@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.11.0",
+  version: "0.11.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -17,9 +17,8 @@ window.SITE = {
     phone: "",                       // optional, e.g. "+63 9xx xxx xxxx"
     available: true,                 // shows the green "Open for projects" dot
     socials: {
-      facebook: "#",
-      linkedin: "#",
-      github: "https://github.com/KyleChua10",
+      facebook: "https://www.facebook.com/akroullo/",
+      linkedin: "https://www.linkedin.com/in/arvin-kyle-roullo-37ab20193/",
       website: "https://acrengineeringph.com"
     }
   },
