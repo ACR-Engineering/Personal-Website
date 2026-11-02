@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-02 · v0.10.6
+### Changed
+- **Search description** (shown under the title on Google, and in Facebook, Messenger and LinkedIn link previews) cut to 160 characters so Google shows it in full. It now matches the new About text: Civil Engineer, Master Plumber, Principal Structural Engineer of ACR Engineering, Iloilo City, 3D BIM, Panay and Negros.
+- Profile data for Google (schema.org Person): adds BIM, plumbing and sanitary design, cost estimating, quantity take-off, retrofitting, bridge condition inspection and evacuation simulation, plus Iloilo City in the areas served.
+### Added
+- `og:site_name` and `og:locale` (en_PH) for link previews.
+### Verified
+- The structured data is valid JSON, and the smoke test passes.
+
 ## 2026-11-02 · v0.10.5
 ### Changed
 - **About text replaced with the user's new version**, in two paragraphs. Punctuation lost in the paste was restored, and "3 D", "2 D" and the stray "(" were cleaned up.
