@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.13.0",
+  version: "0.14.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -24,13 +24,15 @@ window.SITE = {
   },
 
   hero: {
-    title: "Design it right. Build it to last.",
+    title: "Structural Design for Everyone",   // the last word is shown in the accent blue
     subtitle: "Structural design, analysis and the software I build to make both faster, grounded in NSCP, ACI 318, AISC 360 and ASCE 7.",
     cta: "Get in touch"
   },
 
   /* Background: "mesh" (live stress mesh), "contour" (parametric stress contours) or "grid" (blueprint) */
   background: { mode: "mesh" },
+
+  toolsLabel: { tag: "Design stack", title: "Software I design with" },
 
   tools: [
     "ETABS", "SAP2000", "SAFE", "AutoCAD", "Revit", "Python",

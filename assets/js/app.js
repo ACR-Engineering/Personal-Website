@@ -162,7 +162,7 @@
       <div><h1>${heroTitle(S.hero.title)}</h1><p>${esc(S.hero.subtitle)}</p></div>
       <a class="btn" href="#/contact">${esc(S.hero.cta)} ${icon("send")}</a>`;
     $("#tools").innerHTML = `
-      <div class="tools-label"><span class="eyebrow">Daily drivers</span><strong>Tools I work with</strong></div>
+      <div class="tools-label"><span class="eyebrow">${esc(S.toolsLabel.tag)}</span><strong>${esc(S.toolsLabel.title)}</strong></div>
       <div class="marquee"><div class="marquee-track">${tools}${tools}</div></div>`;
   }
 

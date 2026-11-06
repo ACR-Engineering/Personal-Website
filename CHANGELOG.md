@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-06 · v0.14.0
+### Changed
+- **Hero title:** "Design it right. Build it to last." → "**Structural Design for Everyone**". The last word, "Everyone", is in accent blue.
+- **Tools strip labels:** "Daily drivers / Tools I work with" → "**Design stack / Software I design with**". They now live in `toolsLabel` in `config.js`.
+### Verified
+- 1214 × 690: the title fits on one line with "Everyone" in blue. The smoke test passes.
+
 ## 2026-11-06 · v0.13.0
 ### Changed
 - **Software page:**
