@@ -228,7 +228,10 @@
 
     software: () => boardHead("code", "Software", "Engineering apps and automation I build for my own practice.") +
       `<div class="board-body grid-3">${S.software.map((a) => `
-        <article class="card item">
+        <article class="card item app">
+          <div class="app-shot">${a.image
+            ? `<a href="${esc(a.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(a.image)}" alt="${esc(a.name)} screenshot" loading="lazy"></a>`
+            : `<div class="app-shot-ph">${icon("globe")}<span>${esc((a.link || "").replace(/^https?:\/\//, ""))}</span></div>`}</div>
           <span class="status ${statusClass(a.status)}">${esc(a.status)}</span>
           <h3>${esc(a.name)}</h3><p>${esc(a.summary)}</p>
           <div class="tags">${a.stack.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>

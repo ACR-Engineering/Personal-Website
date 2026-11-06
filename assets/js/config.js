@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.12.0",
+  version: "0.13.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -80,16 +80,17 @@ window.SITE = {
     }
   ],
 
+  /* image: a screenshot in assets/img/software/ (no client names); clicking it opens it full size */
   software: [
     {
-      name: "StructAnalyzerPro", status: "In development",
-      summary: "ETABS post-processor: drift and irregularity checks, 3D model view, and RC beam, column, shear wall and slab design with A4 PDF calc reports.",
+      name: "Struxion Pro", status: "In development", image: "assets/img/software/struxion-pro.webp",
+      summary: "Reads ETABS models for 3D force diagrams, drift and irregularity checks, then designs RC beams, columns, shear walls, slabs and footings to NSCP 2015 with calculation reports.",
       stack: ["Python", "PyQt6", "ETABS"], link: ""
     },
     {
-      name: "etabs-tools", status: "Internal tool",
-      summary: "Reads any ETABS .accdb database: tables, summaries, checks and exports in one command.",
-      stack: ["Python", "SQL"], link: ""
+      name: "Struxion GeoFND", status: "In development", image: "assets/img/software/struxion-geofnd.webp",
+      summary: "Foundation and soil design. Takes support reactions from ETABS or STAAD, models soil strata in 3D, and designs footings, pile caps and piled mats.",
+      stack: ["Python", "ETABS", "STAAD"], link: ""
     },
     {
       name: "ACR Engineering Website", status: "Live",

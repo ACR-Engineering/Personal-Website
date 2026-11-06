@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-06 · v0.13.0
+### Changed
+- **Software page:**
+  - **StructAnalyzerPro → Struxion Pro**, with a new short description: reads ETABS models, 3D force diagrams, drift and irregularity checks, and RC beam, column, shear wall, slab and footing design to NSCP 2015.
+  - **etabs-tools → Struxion GeoFND**, with a new short description: reactions from ETABS or STAAD, soil strata in 3D, footings, pile caps and piled mats.
+  - Both are marked "In development".
+### Added
+- **Screenshots** on top of each Software card (`assets/img/software/struxion-pro.webp`, `struxion-geofnd.webp`, 1400 px, about 155 KB in total, from the user's Desktop). Clicking one opens it full size. The ACR website card shows a globe and its address instead.
+- The smoke test checks that each software screenshot exists.
+### Verified
+- 1214 × 690 and 1440 × 900: the cards fit, and both descriptions show in full. The smoke test passes.
+
 ## 2026-11-02 · v0.12.0
 ### Added
 - **Organisation seals** in the Credentials badge, replacing the line icons:
