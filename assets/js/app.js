@@ -236,7 +236,13 @@
           <h3>${esc(a.name)}</h3><p>${esc(a.summary)}</p>
           <div class="tags">${a.stack.map((t) => `<span class="chip sm">${esc(t)}</span>`).join("")}</div>
           ${a.link ? `<div class="link-row"><a href="${esc(a.link)}" target="_blank" rel="noopener">Visit ${icon("arrow")}</a></div>` : ""}
-        </article>`).join("")}</div>`,
+        </article>`).join("")}${S.softwareSoon ? `
+        <article class="card item app-soon">
+          <span class="soon-ic">${icon("code")}</span>
+          <span class="eyebrow">Stay tuned</span>
+          <h3>${esc(S.softwareSoon.title)}</h3>
+          <p>${esc(S.softwareSoon.text)}</p>
+        </article>` : ""}</div>`,
 
     credentials: () => boardHead("award", "Credentials", "Licences, membership, education and trainings. Hover a row to see its details.") +
       `<div class="board-body split">

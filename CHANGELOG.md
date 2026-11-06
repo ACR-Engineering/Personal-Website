@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-06 · v0.15.0
+### Changed
+- **Software page:** the ACR Engineering Website card is replaced by a dashed **"Stay tuned · More apps on the way"** card: "Stay tuned for more engineering applications. New tools for design, analysis and automation are in the works." The text is set in `softwareSoon` in `config.js`; removing that block hides the card.
+- The ACR site is still linked from the sidebar (globe icon) and in the Google profile data.
+### Verified
+- 1214 × 690: the three cards fit, and the coming-soon text shows in full. The smoke test passes.
+
 ## 2026-11-06 · v0.14.0
 ### Changed
 - **Hero title:** "Design it right. Build it to last." → "**Structural Design for Everyone**". The last word, "Everyone", is in accent blue.

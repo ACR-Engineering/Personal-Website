@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.14.0",
+  version: "0.15.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -93,13 +93,13 @@ window.SITE = {
       name: "Struxion GeoFND", status: "In development", image: "assets/img/software/struxion-geofnd.webp",
       summary: "Foundation and soil design. Takes support reactions from ETABS or STAAD, models soil strata in 3D, and designs footings, pile caps and piled mats.",
       stack: ["Python", "ETABS", "STAAD"], link: ""
-    },
-    {
-      name: "ACR Engineering Website", status: "Live",
-      summary: "The firm's website, hand-built and hosted on GitHub Pages.",
-      stack: ["HTML", "CSS", "JS"], link: "https://acrengineeringph.com"
     }
   ],
+  /* Dashed "coming soon" card after the apps on the Software page; remove it to hide the card */
+  softwareSoon: {
+    title: "More apps on the way",
+    text: "Stay tuned for more engineering applications. New tools for design, analysis and automation are in the works."
+  },
 
   credentials: {
     badge: { title: "Civil Engineer · Master Plumber", issuer: "Licensed by PRC Philippines" },
