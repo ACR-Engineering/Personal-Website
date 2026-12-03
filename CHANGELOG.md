@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 · v0.15.1
+### Changed
+- **Software page:** the Struxion Pro and Struxion GeoFND descriptions are rewritten to describe each app's current features more professionally.
+  - Struxion Pro: the live link to ETABS and STAAD.Pro, NSCP 2015 / ASCE 7 drift and irregularity checks, concrete, steel and foundation design, and calculation reports.
+  - Struxion GeoFND: borehole logs to final design, bearing and pile capacities, soil-structure interaction analysis, and footing, mat and pile cap design to NSCP 2015.
+### Verified
+- 1214 × 690 and 1440 × 900: both descriptions show in full with no clipping. The smoke test passes.
+
 ## 2026-11-06 · v0.15.0
 ### Changed
 - **Software page:** the ACR Engineering Website card is replaced by a dashed **"Stay tuned · More apps on the way"** card: "Stay tuned for more engineering applications. New tools for design, analysis and automation are in the works." The text is set in `softwareSoon` in `config.js`; removing that block hides the card.

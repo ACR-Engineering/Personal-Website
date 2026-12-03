@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.15.0",
+  version: "0.15.1",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -86,12 +86,12 @@ window.SITE = {
   software: [
     {
       name: "Struxion Pro", status: "In development", image: "assets/img/software/struxion-pro.webp",
-      summary: "Reads ETABS models for 3D force diagrams, drift and irregularity checks, then designs RC beams, columns, shear walls, slabs and footings to NSCP 2015 with calculation reports.",
+      summary: "Live-linked to ETABS and STAAD.Pro. Runs NSCP 2015 and ASCE 7 drift and irregularity checks, designs concrete and steel members and foundations, and issues calculation reports.",
       stack: ["Python", "PyQt6", "ETABS"], link: ""
     },
     {
       name: "Struxion GeoFND", status: "In development", image: "assets/img/software/struxion-geofnd.webp",
-      summary: "Foundation and soil design. Takes support reactions from ETABS or STAAD, models soil strata in 3D, and designs footings, pile caps and piled mats.",
+      summary: "Foundation engineering from borehole logs to final design: bearing and pile capacities, soil-structure interaction analysis, and footing, mat and pile cap design to NSCP 2015.",
       stack: ["Python", "ETABS", "STAAD"], link: ""
     }
   ],
