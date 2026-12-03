@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.15.1",
+  version: "0.16.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -12,7 +12,7 @@ window.SITE = {
     verified: true,
     role: "Civil/Structural Engineer · Master Plumber",
     location: "Iloilo City, Philippines",
-    photo: "",                       // e.g. "assets/img/profile.jpg"; empty shows initials
+    photo: "assets/img/profile.webp", // head-and-shoulders crop; empty shows initials
     email: "acr.engineering10@gmail.com", // public email (same as the ACR site)
     phone: "",                       // optional, e.g. "+63 9xx xxx xxxx"
     available: true,                 // shows the green "Open for projects" dot

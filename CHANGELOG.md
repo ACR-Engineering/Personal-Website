@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-03 · v0.16.0
+### Added
+- **Profile photo** (`assets/img/profile.webp`, 480 × 480): cropped from the user's cut-out PNG to show the head and upper body. The crop stops above the event ID badge, so its QR code is not shown. It sits on a soft light-blue backdrop.
+- The smoke test now checks that the profile photo file exists.
+### Changed
+- The avatar circle is larger: 112 → 136 px, and 72 → 92 px on short desktop windows.
+### Verified
+- 1214 × 690 and 1440 × 900: the photo loads and the sidebar still fits with no scrolling. The smoke test passes.
+
 ## 2026-12-03 · v0.15.1
 ### Changed
 - **Software page:** the Struxion Pro and Struxion GeoFND descriptions are rewritten to describe each app's current features more professionally.

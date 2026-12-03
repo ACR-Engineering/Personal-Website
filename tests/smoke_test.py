@@ -45,6 +45,9 @@ pages = int(re.search(r"pages:\s*(\d+)", config.split("portfolio: {")[1]).group(
 for n in range(1, pages + 1):
     check((ROOT / f"assets/img/portfolio/page-{n:02d}.webp").is_file(), f"portfolio page {n} image exists")
 
+for photo in re.findall(r'photo: "([^"]+)"', config):
+    check((ROOT / photo).is_file(), f"profile photo exists: {photo}")
+
 for shot in re.findall(r'image: "(assets/img/software/[^"]+)"', config):
     check((ROOT / shot).is_file(), f"software screenshot exists: {shot}")
 
