@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-03 · v0.17.0 (audit fixes)
+### Added
+- **SEO:**
+  - **Static text in `index.html`:** the hero line, the About text, the services list and the contact details. Search engines and link previews can now read the page without running JavaScript; `app.js` replaces it with the dashboard. The smoke test checks that it matches `config.js`.
+  - **A title and description for each page** (`pageMeta` in `config.js`). For example, `#/projects` is titled "Projects · Engr. Arvin Kyle C. Roullo, RMP".
+  - **Share image** `assets/img/og-card.jpg` (1200 × 630: photo, name, title, "Structural Design for Everyone"), plus `og:image` and Twitter/X card tags.
+  - `robots` meta, `robots.txt`, a `404.html` page, a PNG favicon and an Apple touch icon. The profile photo is added to the search data.
+- **Performance:**
+  - 720 px copies of the project photos (`proj-0N-sm.webp`), chosen automatically with `srcset`. The home page loads about 320 KB of project photos instead of about 940 KB; the 1400 px originals are still used on sharp, high-density screens.
+  - Width and height on the photos so cards don't shift while loading.
+  - `?v=<version>` on the CSS and JS links, so returning visitors get new code after each update. The smoke test checks that it matches the version.
+- **Accessibility:**
+  - A "Skip to content" link for keyboard users.
+  - The current page is announced (`aria-current`).
+  - The phone menu reports open or closed, moves focus into the menu, and closes with Escape.
+  - Social links have clear names ("LinkedIn (opens in a new tab)").
+  - Tap targets on phones are 44 px.
+### Changed
+- Only one `<h1>` per page (the hero). Page titles on the board are now `<h2>`.
+### Verified
+- The smoke test passes.
+- 1440 × 900 and 1214 × 690: no overflow; titles and descriptions change per page; one `<h1>`; the 720 px photos load.
+- 375 px phone: the menu opens and closes and focus behaves correctly; no sideways scroll; no tap target under 44 px.
+### Still to do at publish time
+- Make `og:image` an absolute URL, add `og:url` + canonical, add a sitemap line to `robots.txt`, and submit to Google Search Console.
+
 ## 2026-12-03 · v0.16.0
 ### Added
 - **Profile photo** (`assets/img/profile.webp`, 480 × 480): cropped from the user's cut-out PNG to show the head and upper body. The crop stops above the event ID badge, so its QR code is not shown. It sits on a soft light-blue backdrop.

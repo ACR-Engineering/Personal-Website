@@ -1,0 +1,4 @@
+# Allow all search engines. After publishing, add:
+# Sitemap: https://<your-site>/sitemap.xml
+User-agent: *
+Allow: /

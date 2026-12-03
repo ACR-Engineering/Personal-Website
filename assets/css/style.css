@@ -86,6 +86,15 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; }
 p { margin: 0; }
 svg { display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+/* Keyboard users: "Skip to content" appears on the first Tab press */
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; transition: top 0.2s; }
+.skip-link:focus { top: 12px; }
+#main:focus { outline: none; }
+/* Text for search engines and no-JS visitors; replaced by the dashboard when JavaScript runs */
+.static-fallback { padding: 8px 4px; overflow: auto; }
+.static-fallback h2 { font-size: 20px; margin: 18px 0 8px; }
+.static-fallback p, .static-fallback li { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 70ch; }
+.static-fallback ul { padding-left: 18px; }
 
 #bg {
   position: fixed;
@@ -316,7 +325,7 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 .board-head { display: flex; align-items: center; gap: 14px; flex: none; padding: 2px 4px 0; }
-.board-head h1 { font-size: clamp(20px, 3vh, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.board-head h2 { font-size: clamp(20px, 3vh, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .board-head p { color: var(--muted); font-size: 13.5px; }
 .board-head .btn { margin-left: auto; }
 .board-body { flex: 1; min-height: 0; display: grid; gap: clamp(10px, 1.6vh, 16px); }
@@ -657,6 +666,7 @@ a.card:hover .arrow { opacity: 1; transform: none; color: var(--accent); border-
 /* Phones and small tablets: a normal scrolling page (no fixed screen) */
 @media (max-width: 900px) {
   body { overflow: auto; }
+  .socials a, .socials .icon-btn, .topbar .icon-btn { width: 44px; height: 44px; }
   .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; box-shadow: var(--shadow-lift); background: var(--bg); }
   body.menu-open .sidebar { transform: none; }
   .scrim { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.3s; }

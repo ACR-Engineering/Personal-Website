@@ -18,7 +18,7 @@ def check(cond, msg):
 
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
-for ref in re.findall(r'(?:src|href)="(assets/[^"]+)"', html):
+for ref in re.findall(r'(?:src|href)="(assets/[^"?]+)(?:\?v=[^"]*)?"', html):
     check((ROOT / ref).is_file(), f"index.html reference exists: {ref}")
 
 for f in [".nojekyll", "README.md", "CHANGELOG.md"]:
@@ -44,6 +44,20 @@ app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
 pages = int(re.search(r"pages:\s*(\d+)", config.split("portfolio: {")[1]).group(1))
 for n in range(1, pages + 1):
     check((ROOT / f"assets/img/portfolio/page-{n:02d}.webp").is_file(), f"portfolio page {n} image exists")
+
+# v0.17.0 audit fixes: static text in step with config, cache-busting version, SEO files
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+version = re.search(r'version: "([^"]+)"', config).group(1)
+check(html.count(f"?v={version}") == 4, f"index.html asset links carry ?v={version}")
+hero = re.search(r'hero: \{\s*title: "([^"]+)"', config).group(1)
+check(f"<h1>{hero}</h1>" in html, "index.html static hero matches config hero.title")
+intro = re.search(r'intro: "(.*?)",\n', config).group(1)
+check(intro in html, "index.html static About text matches config about.intro")
+for f in ["robots.txt", "404.html", "assets/img/og-card.jpg", "assets/img/favicon-32.png", "assets/img/apple-touch-icon.png"]:
+    check((ROOT / f).is_file(), f"file exists: {f}")
+for img in re.findall(r'image: "(assets/img/projects/[^"]+)\.webp"', config):
+    check((ROOT / f"{img}-sm.webp").is_file(), f"project thumbnail exists: {img}-sm.webp")
+check("pageMeta" in config, "config has pageMeta (per-page titles)")
 
 for photo in re.findall(r'photo: "([^"]+)"', config):
     check((ROOT / photo).is_file(), f"profile photo exists: {photo}")

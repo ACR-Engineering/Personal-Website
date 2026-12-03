@@ -102,7 +102,12 @@
     }
     return `<svg viewBox="0 0 360 215" preserveAspectRatio="xMidYMid meet" ${st} style="color:var(--blue)"><style>.accent{stroke:var(--accent)}</style>${body}</svg>`;
   }
-  const projectVisual = (p) => (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : thumb(p.thumb));
+  // Projects: a 720 px "-sm" copy sits next to each 1400 px photo; the browser picks the size it needs
+  const projectVisual = (p) => {
+    if (!p.image) return thumb(p.thumb);
+    const sm = p.image.replace(/\.webp$/, "-sm.webp");
+    return `<img src="${esc(sm)}" srcset="${esc(sm)} 720w, ${esc(p.image)} 1400w" sizes="(max-width: 900px) 92vw, 560px" width="720" height="540" alt="${esc(p.title)}" loading="lazy" decoding="async">`;
+  };
 
   /* ---------- Sidebar ---------- */
   const NAV = [
@@ -120,9 +125,8 @@
   const initials = (nameWords[0][0] + (nameWords.length > 1 ? nameWords[nameWords.length - 1][0] : "")).toUpperCase();
 
   function renderSidebar() {
-    document.title = `${S.profile.name} · ${S.profile.role.split("·")[0].trim()} · ${S.profile.location.split(",")[0]}`;
     $("#avatar").innerHTML = S.profile.photo
-      ? `<img src="${esc(S.profile.photo)}" alt="${esc(S.profile.name)}">`
+      ? `<img src="${esc(S.profile.photo)}" width="480" height="480" alt="${esc(S.profile.name)}">`
       : `<svg class="avatar-grid" viewBox="0 0 100 100" stroke="#fff" stroke-width=".6" fill="none"><path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100"/><path d="M0 100 100 0" stroke-dasharray="3 3"/></svg><span class="initials">${esc(initials)}</span>`;
     $("#profileName").innerHTML = esc(S.profile.name) + (S.profile.verified ? verifiedIcon : "");
     $("#profileHandle").textContent = S.profile.handle || "";
@@ -131,7 +135,7 @@
     $("#socials").innerHTML =
       Object.entries(S.profile.socials)
         .filter(([, url]) => url)
-        .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${k}">${icon(k)}</a>`)
+        .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${({ facebook: "Facebook", linkedin: "LinkedIn", website: "ACR Engineering website", instagram: "Instagram" })[k] || k} (opens in a new tab)">${icon(k)}</a>`)
         .join("") + `<button class="icon-btn theme-toggle" aria-label="Toggle dark mode">${icon("moon")}</button>`;
     $("#nav").innerHTML = NAV.map(([r, label, ic]) => `<a href="#/${r}" data-route="${r}">${icon(ic)}<span>${label}</span></a>`).join("");
     $("#availability").innerHTML = S.profile.available ? `<span class="pulse"></span>Open for projects` : "";
@@ -145,7 +149,7 @@
   const arrow = `<span class="arrow">${icon("arrow")}</span>`;
   // Title strip at the top of the board on every page except Home
   const boardHead = (ic, title, text) =>
-    `<header class="board-head"><span class="card-icon">${icon(ic)}</span><div><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div><a class="btn ghost" href="#/">${icon("home")}Dashboard</a></header>`;
+    `<header class="board-head"><span class="card-icon">${icon(ic)}</span><div><h2>${title}</h2>${text ? `<p>${text}</p>` : ""}</div><a class="btn ghost" href="#/">${icon("home")}Dashboard</a></header>`;
   const svcIcons = ["frame", "search", "ruler", "layers", "user", "globe"];
   const statusClass = (s) => (/live/i.test(s) ? "live" : /internal/i.test(s) ? "internal" : "");
 
@@ -602,6 +606,15 @@
     });
   }
 
+  /* ---------- Per-page title and description (search engines that run JavaScript read these) ---------- */
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const home = { title: document.title, description: metaDesc ? metaDesc.content : "" };
+  function setPageMeta(key) {
+    const m = (S.pageMeta || {})[key];
+    document.title = m ? `${m.title} · ${S.profile.name}` : home.title;
+    if (metaDesc) metaDesc.content = m ? m.description : home.description;
+  }
+
   /* ---------- Router ---------- */
   function route() {
     const r = location.hash.replace(/^#\/?/, "");
@@ -612,8 +625,13 @@
     view.innerHTML = pages[key]();
     void view.offsetWidth;
     view.classList.add("enter");
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === key));
-    document.body.classList.remove("menu-open");
+    document.querySelectorAll(".nav a").forEach((a) => {
+      const on = a.dataset.route === key;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    setPageMeta(key);
+    setMenu(false);
     view.scrollTop = 0;
     if (key === "") startSlideshow(); else clearInterval(slideTimer);
     if (key === "about") countUp();
@@ -654,8 +672,21 @@
   }
 
   /* ---------- Mobile menu ---------- */
-  $("#menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
-  $("#scrim").addEventListener("click", () => document.body.classList.remove("menu-open"));
+  const menuBtn = $("#menuBtn");
+  function setMenu(open) {
+    const was = document.body.classList.contains("menu-open");
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) (document.querySelector(".nav a.active") || document.querySelector(".nav a")).focus();
+    else if (was && document.activeElement && $("#sidebar").contains(document.activeElement)) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  $("#scrim").addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false); });
+
+  /* ---------- Skip link: jump to the page content without changing the #/route ---------- */
+  $(".skip-link").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
 
   // Shrink the name's font until it fits on one line in the sidebar
   function fitName() {

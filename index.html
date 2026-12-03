@@ -11,12 +11,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Engr. Arvin Kyle C. Roullo, RMP">
   <meta property="og:locale" content="en_PH">
+  <!-- Share preview (Facebook, LinkedIn, Messenger, X). After publishing, make og:image an absolute URL and add og:url + canonical. -->
+  <meta property="og:image" content="assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Engr. Arvin Kyle C. Roullo, RMP: Structural Design for Everyone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Engr. Arvin Kyle C. Roullo, RMP · Civil/Structural Engineer · Iloilo City">
+  <meta name="twitter:description" content="Civil Engineer, Master Plumber and Principal Structural Engineer of ACR Engineering, Iloilo City. 3D BIM structural and plumbing design across Panay and Negros.">
+  <meta name="twitter:image" content="assets/img/og-card.jpg">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2d'/%3E%3Cpath d='M6 24h20M8 24V12l8-5 8 5v12M8 12h16M12 24V16h8v8' stroke='%233b82f6' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=0.17.0">
   <script>
     // Apply the saved theme before first paint to avoid a flash
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -28,6 +40,7 @@
     "name": "Arvin Kyle C. Roullo",
     "honorificPrefix": "Engr.",
     "honorificSuffix": "RMP",
+    "image": "assets/img/profile.webp",
     "jobTitle": ["Civil Engineer", "Structural Engineer", "Master Plumber"],
     "worksFor": { "@type": "Organization", "name": "ACR Engineering", "url": "https://acrengineeringph.com" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Central Philippine University" },
@@ -39,11 +52,12 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <canvas id="bg" aria-hidden="true"></canvas>
 
   <!-- Mobile top bar -->
   <header class="topbar">
-    <button class="icon-btn" id="menuBtn" aria-label="Open menu"><span data-icon="menu"></span></button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
     <a href="#/" class="topbar-name" id="topbarName"></a>
     <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><span data-icon="moon"></span></button>
   </header>
@@ -70,13 +84,34 @@
 
   <!-- One fixed dashboard: the hero and tools stay put, only the board changes -->
   <main class="main" id="main" tabindex="-1">
-    <section class="hero" id="hero"></section>
+    <!-- The text below is what search engines and link previews read first. app.js replaces it with the dashboard.
+         Keep it in step with config.js (the smoke test checks the hero title and About text). -->
+    <section class="hero" id="hero">
+      <div><h1>Structural Design for Everyone</h1><p>Structural design, analysis and the software I build to make both faster, grounded in NSCP, ACI 318, AISC 360 and ASCE 7.</p></div>
+    </section>
     <section class="card tools" id="tools"></section>
-    <section class="board" id="view" aria-live="polite"></section>
+    <section class="board" id="view" aria-live="polite">
+      <div class="static-fallback">
+        <h2>Engr. Arvin Kyle C. Roullo, RMP · Civil/Structural Engineer and Master Plumber, Iloilo City</h2>
+        <p>I am a licensed Civil Engineer and Registered Master Plumber. I began my career as a Government Contractual Engineer, working on cost estimates, bridge condition inspections, and the design of public buildings and evacuation centers. I then moved into private design and consultancy. Today I am the Owner and Principal Structural Engineer of ACR Engineering in Iloilo City, designing residential, commercial, educational and government structures across Panay, Negros and the wider Philippines.</p>
+        <p>Through a network of associates, ACR Engineering delivers the full design package: architectural, structural, plumbing, electrical and mechanical. We also provide cost estimating, material quantity take-off, structural retrofitting, and agent-based evacuation simulation for public and high-occupancy buildings. My own work covers analysis and member design, reinforced concrete and steel detailing, and plumbing and sanitary systems, all built on 3D Building Information Modeling (BIM) rather than 2D drafting. Every drawing in this portfolio comes from a project I designed and documented. I am now bringing agentic AI tools into the workflow to deliver faster and with more care for every client.</p>
+        <h2>Services</h2>
+        <ul>
+          <li>Structural analysis and design of concrete, steel and composite buildings (NSCP 2015)</li>
+          <li>Building inspection and structural assessment</li>
+          <li>Construction management</li>
+          <li>Structural BIM modeling</li>
+          <li>Plumbing and sanitary design</li>
+          <li>Evacuation simulation</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>ACR Engineering, Iloilo City, Philippines 5000 · <a href="mailto:acr.engineering10@gmail.com">acr.engineering10@gmail.com</a> · <a href="https://acrengineeringph.com">acrengineeringph.com</a></p>
+      </div>
+    </section>
   </main>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/background.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/config.js?v=0.17.0"></script>
+  <script src="assets/js/background.js?v=0.17.0"></script>
+  <script src="assets/js/app.js?v=0.17.0"></script>
 </body>
 </html>

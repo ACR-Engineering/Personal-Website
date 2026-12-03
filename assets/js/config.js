@@ -4,7 +4,7 @@
    Never put client names, licence numbers or other IDs on this public site.
    ========================================================================== */
 window.SITE = {
-  version: "0.16.0",
+  version: "0.17.0",
 
   profile: {
     name: "Engr. Arvin Kyle C. Roullo, RMP",
@@ -27,6 +27,18 @@ window.SITE = {
     title: "Structural Design for Everyone",   // the last word is shown in the accent blue
     subtitle: "Structural design, analysis and the software I build to make both faster, grounded in NSCP, ACI 318, AISC 360 and ASCE 7.",
     cta: "Get in touch"
+  },
+
+  /* Search results: the browser-tab title and Google description for each page.
+     Home uses the title and description in index.html. Keep each description under 160 characters. */
+  pageMeta: {
+    projects:    { title: "Projects",         description: "Structural design projects by Engr. Arvin Kyle C. Roullo: residential, commercial, institutional and government buildings in Iloilo, Panay and Negros." },
+    services:    { title: "Services",         description: "Structural analysis and design, building inspection, construction management, structural BIM and evacuation simulation in Iloilo City, Philippines." },
+    software:    { title: "Software",         description: "Struxion Pro and Struxion GeoFND: structural and foundation design software built by Engr. Arvin Kyle C. Roullo for NSCP 2015 practice." },
+    credentials: { title: "Credentials",      description: "Licences, memberships and training of Engr. Arvin Kyle C. Roullo: licensed Civil Engineer and Registered Master Plumber in Iloilo City." },
+    portfolio:   { title: "Design Portfolio", description: "Engineering design portfolio of Engr. Arvin Kyle C. Roullo: structural plans, 3D BIM models and plumbing designs from 2020 to 2026." },
+    about:       { title: "About",            description: "About Engr. Arvin Kyle C. Roullo: from Government Contractual Engineer to Principal Structural Engineer of ACR Engineering, Iloilo City." },
+    contact:     { title: "Contact",          description: "Contact Engr. Arvin Kyle C. Roullo of ACR Engineering, Iloilo City, for structural and plumbing design. Replies within two business days." }
   },
 
   /* Background: "mesh" (live stress mesh), "contour" (parametric stress contours) or "grid" (blueprint) */
