@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-05 · v0.17.2 (custom domain)
+### Changed
+- **Live address is now https://arvinkyleroullo.acrengineeringph.com/**, hosted from the repo **ACR-Engineering/portfolio-website**. KyleChua10 pushes as a collaborator.
+  - Updated the canonical, og:url, og:image and twitter:image tags, the JSON-LD `url` and `image`, `robots.txt` and `sitemap.xml`.
+  - `404.html` links now point to `/` (the site is at the root of its own domain).
+- README: new publish steps (repo under ACR-Engineering, collaborator access, Pages, the DNS CNAME record, Formspree, Search Console).
+### Added
+- `CNAME` file (`arvinkyleroullo.acrengineeringph.com`) for the GitHub Pages custom domain. The smoke test checks that it matches the canonical host.
+### Verified
+- The smoke test passes. Not checked live: that needs the push, the Pages setting and the DNS record.
+
 ## 2026-12-05 · v0.17.1 (ready to publish)
 ### Added
 - **Live address set to https://kylechua10.github.io/portfolio-website/** (GitHub Pages; repo name `portfolio-website`).

@@ -67,6 +67,9 @@ if LIVE:
     check(f'content="{live}assets/img/og-card.jpg"' in html, "og:image / twitter:image are absolute")
     check(f"<loc>{live}</loc>" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml lists the live URL")
     check(f"Sitemap: {live}sitemap.xml" in (ROOT / "robots.txt").read_text(encoding="utf-8"), "robots.txt points to the sitemap")
+    cname = ROOT / "CNAME"
+    host = live.split("/")[2]
+    check(not cname.is_file() or cname.read_text(encoding="utf-8").strip() == host, f"CNAME matches the live host ({host})")
 
 for photo in re.findall(r'photo: "([^"]+)"', config):
     check((ROOT / photo).is_file(), f"profile photo exists: {photo}")

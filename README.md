@@ -36,9 +36,11 @@ python -m http.server 8765
 Then open http://localhost:8765. Test: `python tests/smoke_test.py`.
 
 ## Publish on GitHub Pages
-1. Publish the repo from GitHub Desktop.
-2. On GitHub: **Settings → Pages → Deploy from a branch → `main` / root**.
-3. The site appears at **https://kylechua10.github.io/portfolio-website/** (repo name **portfolio-website**, account KyleChua10).
-4. The address is written into `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` and `404.html` (`/portfolio-website/`). If the repo is renamed or a custom domain is added, update all of them.
-5. Formspree: if the form limits allowed domains, add `kylechua10.github.io`, then send one test from the live site.
-6. Google Search Console: add the URL-prefix property `https://kylechua10.github.io/portfolio-website/`, verify it, and submit `sitemap.xml`.
+Live address: **https://arvinkyleroullo.acrengineeringph.com/** (repo **ACR-Engineering/portfolio-website**; KyleChua10 pushes as a collaborator).
+1. As ACR-Engineering: create the public repo `portfolio-website` (no README) and add `KyleChua10` under **Settings → Collaborators**.
+2. As KyleChua10: accept the invite; in GitHub Desktop set the remote to `https://github.com/ACR-Engineering/portfolio-website.git` and push.
+3. As ACR-Engineering: **Settings → Pages → Deploy from a branch → `main` / root**. The `CNAME` file sets the custom domain; tick **Enforce HTTPS** once the certificate is ready.
+4. DNS (at the acrengineeringph.com registrar): a **CNAME** record, host `arvinkyleroullo`, value `acr-engineering.github.io`.
+5. The address is written into `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` and `CNAME`; `404.html` links to `/`. Change all of them together.
+6. Formspree: if the form limits allowed domains, add `arvinkyleroullo.acrengineeringph.com`, then send one test from the live site.
+7. Google Search Console: add the property (or verify the whole acrengineeringph.com domain), then submit `sitemap.xml`.

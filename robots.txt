@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kylechua10.github.io/portfolio-website/sitemap.xml
+Sitemap: https://arvinkyleroullo.acrengineeringph.com/sitemap.xml
