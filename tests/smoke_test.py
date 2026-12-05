@@ -58,6 +58,15 @@ for f in ["robots.txt", "404.html", "assets/img/og-card.jpg", "assets/img/favico
 for img in re.findall(r'image: "(assets/img/projects/[^"]+)\.webp"', config):
     check((ROOT / f"{img}-sm.webp").is_file(), f"project thumbnail exists: {img}-sm.webp")
 check("pageMeta" in config, "config has pageMeta (per-page titles)")
+# v0.17.1 live address: share and search tags must be absolute and agree
+LIVE = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+check(bool(LIVE) and LIVE.group(1).startswith("https://"), "index.html has an absolute canonical URL")
+if LIVE:
+    live = LIVE.group(1)
+    check(f'property="og:url" content="{live}"' in html, "og:url matches canonical")
+    check(f'content="{live}assets/img/og-card.jpg"' in html, "og:image / twitter:image are absolute")
+    check(f"<loc>{live}</loc>" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml lists the live URL")
+    check(f"Sitemap: {live}sitemap.xml" in (ROOT / "robots.txt").read_text(encoding="utf-8"), "robots.txt points to the sitemap")
 
 for photo in re.findall(r'photo: "([^"]+)"', config):
     check((ROOT / photo).is_file(), f"profile photo exists: {photo}")

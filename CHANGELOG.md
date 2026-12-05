@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-05 · v0.17.1 (ready to publish)
+### Added
+- **Live address set to https://kylechua10.github.io/portfolio-website/** (GitHub Pages; repo name `portfolio-website`).
+  - `index.html`: canonical link, `og:url`, absolute `og:image` / `twitter:image`, and absolute `image` + `url` in the search data.
+  - `sitemap.xml` (one URL, since the sections are `#/` views of one page); `robots.txt` now points to it.
+- The smoke test checks that the canonical URL is absolute and that og:url, the share image, the sitemap and robots.txt all use the same address.
+### Fixed
+- `404.html` links use `/portfolio-website/`, so "Back to the dashboard" and the icon work from any missing path.
+### Changed
+- README: publish steps for this address, plus the Formspree allowed-domain and Search Console steps.
+### Verified
+- The smoke test passes. Not checked in the browser this time (only head tags and new files changed).
+
 ## 2026-12-03 · v0.17.0 (audit fixes)
 ### Added
 - **SEO:**

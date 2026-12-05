@@ -38,4 +38,7 @@ Then open http://localhost:8765. Test: `python tests/smoke_test.py`.
 ## Publish on GitHub Pages
 1. Publish the repo from GitHub Desktop.
 2. On GitHub: **Settings → Pages → Deploy from a branch → `main` / root**.
-3. The site appears at `https://<user>.github.io/<repo>/` (name the repo `<user>.github.io` to get the root address).
+3. The site appears at **https://kylechua10.github.io/portfolio-website/** (repo name **portfolio-website**, account KyleChua10).
+4. The address is written into `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` and `404.html` (`/portfolio-website/`). If the repo is renamed or a custom domain is added, update all of them.
+5. Formspree: if the form limits allowed domains, add `kylechua10.github.io`, then send one test from the live site.
+6. Google Search Console: add the URL-prefix property `https://kylechua10.github.io/portfolio-website/`, verify it, and submit `sitemap.xml`.

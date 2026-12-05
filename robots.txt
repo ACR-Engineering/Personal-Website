@@ -1,4 +1,5 @@
-# Allow all search engines. After publishing, add:
-# Sitemap: https://<your-site>/sitemap.xml
+# Allow all search engines
 User-agent: *
 Allow: /
+
+Sitemap: https://kylechua10.github.io/portfolio-website/sitemap.xml
