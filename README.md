@@ -36,9 +36,9 @@ python -m http.server 8765
 Then open http://localhost:8765. Test: `python tests/smoke_test.py`.
 
 ## Publish on GitHub Pages
-Live address: **https://arvinkyleroullo.acrengineeringph.com/** (repo **ACR-Engineering/portfolio-website**; KyleChua10 pushes as a collaborator).
-1. As ACR-Engineering: create the public repo `portfolio-website` (no README) and add `KyleChua10` under **Settings → Collaborators**.
-2. As KyleChua10: accept the invite; in GitHub Desktop set the remote to `https://github.com/ACR-Engineering/portfolio-website.git` and push.
+Live address: **https://arvinkyleroullo.acrengineeringph.com/** (repo **ACR-Engineering/Personal-Website**; KyleChua10 pushes as a collaborator).
+1. As ACR-Engineering: create the public repo `Personal-Website` (no README) and add `KyleChua10` under **Settings → Collaborators**.
+2. As KyleChua10: accept the invite; in GitHub Desktop set the remote to `https://github.com/ACR-Engineering/Personal-Website.git` and push.
 3. As ACR-Engineering: **Settings → Pages → Deploy from a branch → `main` / root**. The `CNAME` file sets the custom domain; tick **Enforce HTTPS** once the certificate is ready.
 4. DNS (at the acrengineeringph.com registrar): a **CNAME** record, host `arvinkyleroullo`, value `acr-engineering.github.io`.
 5. The address is written into `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` and `CNAME`; `404.html` links to `/`. Change all of them together.

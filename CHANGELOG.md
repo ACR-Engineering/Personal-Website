@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-05 · v0.17.2 (custom domain)
+- **Note:** the GitHub repo was created as **ACR-Engineering/Personal-Website** (not `portfolio-website`). The remote, README and the `index.html` comment use that name; the site address is unchanged.
 ### Changed
 - **Live address is now https://arvinkyleroullo.acrengineeringph.com/**, hosted from the repo **ACR-Engineering/portfolio-website**. KyleChua10 pushes as a collaborator.
   - Updated the canonical, og:url, og:image and twitter:image tags, the JSON-LD `url` and `image`, `robots.txt` and `sitemap.xml`.
